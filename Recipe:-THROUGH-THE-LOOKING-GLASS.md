@@ -1,0 +1,3 @@
+HANDS ON WITH THE MICROSOFT HOLOLENS
+
+Coach: Mario Voithofer
