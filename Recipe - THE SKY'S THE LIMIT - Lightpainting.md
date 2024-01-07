@@ -5,7 +5,7 @@
 * a PC with a wifi adapter
 * a camera
 
-**add image of the required equipment**
+**!!!TODO: add image of the required equipment!!!**
 
 **Setup:**
 
