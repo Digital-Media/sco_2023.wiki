@@ -5,6 +5,8 @@
 * a PC with a wifi adapter
 * a camera
 
+**add image of the required equipment**
+
 **Setup:**
 
 1. For this project Python has to be installed on the PC (the project was tested with Python 3.9 and 3.10). You can download the required version here: [https://www.python.org/downloads/](https://www.python.org/downloads/)
