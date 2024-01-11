@@ -1,3 +1,5 @@
+# !!!WORK IN PROGRESS!!!
+
 **Equipment you will need:**
 
 * a tello drone
@@ -6,6 +8,7 @@
 * a camera
 
 **!!!TODO: add image of the required equipment!!!**
+
 
 **Setup:**
 
