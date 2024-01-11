@@ -1,11 +1,12 @@
 # !!!WORK IN PROGRESS!!!
 
-## Equipment you will need:
+## What you will need:
 
-* a tello drone
+* a Tello drone
 * some small lights you can mount onto the drone
 * a PC with a wifi adapter
 * a camera
+* a room with enough space and lighting
 
 ![requiredItems](https://github.com/Digital-Media/sco_2023/assets/116873186/cf3e1e2e-9148-4f68-8b70-d307e0204fa1)
 
