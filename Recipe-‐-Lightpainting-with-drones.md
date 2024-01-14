@@ -99,3 +99,63 @@ tello.land()
 
 If you run the code, the drone should take off, move to the left, afterward move up, and then rotate 90 degrees clockwise.
 In case it does not work, make sure the drone is still turned on and connected. Furthermore, ensure that there is enough lighting and that the floor is not plain white or black or a tiled pattern, as this can also lead to problems with the Vision Positioning System.
+
+### 3. Mount the lights onto the drone
+TODO: add image
+
+### 4. Create an OBJ file
+TODO: describe
+
+### 5. Read the OBJ file and fly the path
+The following code allows the user to select an obj file from the file explorer. The drone then flies the path defined in the obj file. Only files with one connected line work.
+```
+import sys
+from djitellopy import Tello
+import tkinter as tk
+from tkinter.filedialog import askopenfilename
+
+# user has to choose an obj file that should be used
+tk.Tk().withdraw() 
+filename = askopenfilename(filetypes=[("OBJ files", "*.obj")])
+
+# read data from obj file
+vertices = []
+verticesInFlightOrder = []
+with open(filename, 'r') as obj:
+    data = obj.read()
+    lines = data.splitlines()
+
+    for line in lines:
+        elem = line.split()
+        if elem:
+            if elem[0] == 'v':
+                v = [int(float(elem[1])*100), int(float(elem[2])*100), int(float(elem[3])*100)] # adapt *100 if needed
+                vertices.append(v)
+            elif elem[0] == 'l':
+                # obj file starts indexing vertices at 1!
+                if len(verticesInFlightOrder) == 0:
+                    verticesInFlightOrder.append(vertices[int(elem[1])-1])
+                    verticesInFlightOrder.append(vertices[int(elem[2])-1])
+                elif verticesInFlightOrder[-1] == vertices[int(elem[1])-1]: # index -1 is the last element in a list
+                    verticesInFlightOrder.append(vertices[int(elem[2])-1])
+                else:
+                    print("Error: vertices in obj file are not all connected a consistent line")
+                    sys.exit(1)
+            else:
+                pass
+
+tello = Tello()
+
+tello.connect()
+tello.takeoff()
+tello.move_up(100)
+
+for i in range(len(verticesInFlightOrder)-1):
+    vector = [verticesInFlightOrder[i+1][j] - verticesInFlightOrder[i][j] for j in range(len(verticesInFlightOrder[i]))]
+    tello.go_xyz_speed(vector[0], vector[1], vector[2], 30)
+
+tello.land()
+```
+
+### 6. Capture the image
+To capture the long light painting I used the Slow Shutter app on an iPhone. This app allows you to create long-exposure photography easily with the iPhone. Alternatively, you could capture a video and combine the frames into an image in Photoshop as explained in this video [https://www.youtube.com/watch?v=amC606SLxCg](https://www.youtube.com/watch?v=amC606SLxCg).
