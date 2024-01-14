@@ -75,3 +75,27 @@ The Tello drone has a light next to the camera. This is used to communicate the 
 
 
 ## Steps:
+### 1. Connect to the drone
+After turning the drone on, a Wifi with the drone's name should appear in the available networks of your laptop. Connect to it.
+
+![wifi](https://github.com/Digital-Media/sco_2023/assets/116873186/bcb2e813-7c8e-4b7f-905f-47e08ed82bc9)
+
+### 2. Test if the connection worked
+Create a new Python file with the following code, to test if the connection worked.
+```
+from djitellopy import Tello
+
+tello = Tello()
+
+tello.connect()
+tello.takeoff()
+
+tello.move_left(20)
+tello.move_up(20)
+tello.rotate_clockwise(90)
+
+tello.land()
+```
+
+If you run the code, the drone should take off, move to the left, afterward move up, and then rotate 90 degrees clockwise.
+In case it does not work, make sure the drone is still turned on and connected. Furthermore, ensure that there is enough lighting and that the floor is not plain white or black or a tiled pattern, as this can also lead to problems with the Vision Positioning System.
