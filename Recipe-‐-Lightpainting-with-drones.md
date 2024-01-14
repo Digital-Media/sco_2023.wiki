@@ -86,16 +86,16 @@ Create a new Python file with the following code, to test if the connection work
 ```
 from djitellopy import Tello
 
-tello = Tello()
+tello = Tello() # create Tello object
 
-tello.connect()
-tello.takeoff()
+tello.connect() # Enter SDK mode. Has to be called before any of the control functions.
+tello.takeoff() # Automatic takeoff
 
-tello.move_left(20)
-tello.move_up(20)
-tello.rotate_clockwise(90)
+tello.move_left(20) # Fly 20 cm left
+tello.move_up(20) # Fly 20 cm up
+tello.rotate_clockwise(90) # Rotate 90 degree clockwise
 
-tello.land()
+tello.land() # Automatic landing
 ```
 
 If you run the code, the drone should take off, move to the left, afterward move up, and then rotate 90 degrees clockwise.
@@ -108,7 +108,7 @@ TODO: add image
 TODO: describe
 
 ## 5. Read the OBJ file and fly the path
-The following code allows the user to select an obj file from the file explorer. The drone then flies the path defined in the obj file. Only files with one connected line work.
+Create a new Python file with the following code. It allows the user to select an obj file from the file explorer. The drone then flies the path defined in the obj file. Only files with one connected line work.
 
 TODO describe in more detail!
 ```
