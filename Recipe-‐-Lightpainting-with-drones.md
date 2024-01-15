@@ -128,14 +128,17 @@ Note:
 - To prevent the drone from flying into the ground, start with the first vertex in (0,0,0) and model upwards.
 - To connect two vertices that already exist, select them and press _f_.
 
-### d) export the object
+### d) cleanup the object
+Remove duplicate vertices by pressing a and then m. A dialog should pop up, select the option 'By distance'.
+
+### e) export the object
 Once you are finished modeling your object, export it as an OBJ file _File -> Export -> Wavefront (.obj)_.
 When exporting, ensure that none of the checkboxes is ticked as shown in the image.
 
 ![export](https://github.com/Digital-Media/sco_2023/assets/116873186/d30ad004-7bea-4d72-b3f0-1705c4b52fe4)
 
 
-### e) check if lines are in the correct format
+### f) check if lines are in the correct format
 For the drone to be able to fly the path of the object, the end point of one line has to be the start point of the next line. To ensure this is the case, open the OBJ file using a text editor and adapt accordingly if needed.
 
 <img src="https://github.com/Digital-Media/sco_2023/assets/116873186/37a29e6a-8909-4ebe-ae59-6341d04df0bd" height="400">
@@ -208,3 +211,4 @@ To capture the long light painting I used the Slow Shutter app on an iPhone. Thi
 # Examples
 
 TODO ADD
+it does not work great... maybe it will work better in daylight
