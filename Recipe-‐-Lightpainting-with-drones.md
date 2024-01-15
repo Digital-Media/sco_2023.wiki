@@ -110,17 +110,22 @@ TODO: describe
 ## 5. Read the OBJ file and fly the path
 Create a new Python file with the following code. It allows the user to select an obj file from the file explorer. The drone then flies the path defined in the obj file. Only files with one connected line work.
 
-TODO describe in more detail!
+At first, the necessary libraries are imported.
 ```
 import sys
 from djitellopy import Tello
 import tkinter as tk
 from tkinter.filedialog import askopenfilename
-
+```
+Then the Tkinter library is used to open a dialog, where the user can select an obj file from their file system. The selected file path is stored in the variable `filename`.
+```
 # user has to choose an obj file that should be used
 tk.Tk().withdraw() 
 filename = askopenfilename(filetypes=[("OBJ files", "*.obj")])
+```
 
+Afterwards, the file content is read. The structure of the OBJ file is used to retrieve the required data. It iterates through each line, and if the line starts with 'v' (vertex), the vertex information is stored in an array. If the line starts with 'l' (line), the vertices are appended to another array storing all vertices in the order that the drone should fly by them. TODO: change the way of reading the lines and check for one consistent line, might be that the lines are not in the correct order?
+```
 # read data from obj file
 vertices = []
 verticesInFlightOrder = []
@@ -146,7 +151,10 @@ with open(filename, 'r') as obj:
                     sys.exit(1)
             else:
                 pass
+```
 
+Finally the DJITelloPy API is used once again to tell the drone where to fly. This time, the `go_xyz_speed(x,y,z,speed)` method is used. This tells the drone to fly to (x, y, z) relative to the current position, while speed defines how fast it goes in cm/s.
+```
 tello = Tello()
 
 tello.connect()
