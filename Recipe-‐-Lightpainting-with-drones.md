@@ -137,7 +137,8 @@ When exporting, ensure that none of the checkboxes is ticked as shown in the ima
 
 ### e) check if lines are in the correct format
 For the drone to be able to fly the path of the object, the end point of one line has to be the start point of the next line. To ensure this is the case, open the OBJ file using a text editor and adapt accordingly if needed.
-![fixed lines](https://github.com/Digital-Media/sco_2023/assets/116873186/37a29e6a-8909-4ebe-ae59-6341d04df0bd)
+
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/37a29e6a-8909-4ebe-ae59-6341d04df0bd" height="400">
 
 
 ## 5. Read the OBJ file and fly the path
