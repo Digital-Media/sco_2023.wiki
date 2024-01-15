@@ -1,12 +1,15 @@
 # !!!WORK IN PROGRESS!!!
 
+In this project, we will have a look at how the Tello drone from DJI can be programmed using Python. In the end, we will have an application where the drone will fly along the path specified in an OBJ file, to create light paintings.
+
+
 # What you will need:
 
 * a Tello drone
-* some small lights you can mount onto the drone
+* four small lights you can mount onto the drone
 * a PC with a wifi adapter
 * a camera
-* a room with enough space and lighting
+* a room with enough space and light
 * (Blender or a similar application)
 
 ![requiredItems](https://github.com/Digital-Media/sco_2023/assets/116873186/cf3e1e2e-9148-4f68-8b70-d307e0204fa1)
@@ -30,8 +33,7 @@ When using the setup in Visual Studio Code described in the tutorial of step 2, 
 ![useVenv](https://github.com/Digital-Media/sco_2023/assets/116873186/5f34a4f6-dcc4-4cd3-b35b-c8b67590760b)
 
 
-# The Tello Drone:
-Now let's have a short look at some important facts about the Tello drone. 
+# Tello Drone FAQ:
 
 ## How does it fly?
 It is a quadcopter, which means it has 4 propellers for flying. Two propellers on a diagonal rotate in the same direction, and the other two rotate in the other direction (see image below). This is why it is important to pay attention to, how the propellers are mounted onto the drone. The propellers with notches/markings rotate clockwise, and those without, rotate anti-clockwise.
@@ -77,7 +79,7 @@ The Tello drone has a light next to the camera. This is used to communicate the 
 
 # Steps:
 ## 1. Connect to the drone
-After turning the drone on, a Wifi with the drone's name should appear in the available networks of your laptop. Connect to it.
+After turning the drone on, a Wifi with the drone's name should appear in the available networks of your laptop. Connect to it. The wifi name starts with _TELLO-_ followed by a combination of 6 letters and numbers. For drones provided by the FH the drone's unique name is noted on the sticker on top of the drone. 
 
 ![wifi](https://github.com/Digital-Media/sco_2023/assets/116873186/bcb2e813-7c8e-4b7f-905f-47e08ed82bc9)
 
@@ -99,13 +101,44 @@ tello.land() # Automatic landing
 ```
 
 If you run the code, the drone should take off, move to the left, afterward move up, and then rotate 90 degrees clockwise.
-In case it does not work, make sure the drone is still turned on and connected. Furthermore, ensure that there is enough lighting and that the floor is not plain white or black or a tiled pattern, as this can also lead to problems with the Vision Positioning System.
+In case it does not work, make sure the drone is still turned on and your laptop is connected. Furthermore, ensure that there is enough lighting and that the floor is not plain white or black or a tiled pattern, as this can also lead to problems with the Vision Positioning System.
 
 ## 3. Mount the lights onto the drone
-TODO: add image
+For me, it looked something like this. I tried to have the two lights in the front facing towards the camera I would use to capture the image. The two lights in the back were facing the floor, trying to have a bit more lighting on the floor for the Vision Positioning System. For the two lights in the back, it is important to ensure, that they do not cover parts of the Vision Positioning System.
+
+![lightsOnDrone](https://github.com/Digital-Media/sco_2023/assets/116873186/6641562b-a7d9-4f54-b81e-9f9d6813755b)
 
 ## 4. Create an OBJ file
-TODO: describe
+In the following one possible workflow for creating a path for the drone to fly is described. There are multiple other possibilities. The only thing to take care of is that the next line always starts at the same vertex, the line before ended. 
+### a) open Blender
+To create a path that the drone should follow, open Blender or the program of your choice, the following section will explain the process in Blender.
+
+### b) create a single vertex
+First, delete all objects in the scene. Then **create a single vertex** _Add ->  Mesh -> Single Vert -> Add Single Vert_.
+
+![01_addSingleVert](https://github.com/Digital-Media/sco_2023/assets/116873186/28abf3eb-4cdb-43ba-83f8-0606348f83fa)
+
+### c) extrude and build up the object
+Then use the extrude tool, to add more vertices connected by lines. To do so, select the vertex you just created and press _e_ on your keyboard, this activates the extrude tool. By moving the mouse you can change the position of the new vertex. By clicking the left mouse button, you can place the vertex at the current position. To extrude along one of the axes, press _x_, _y_, or _z_ after pressing _e_ to extrude along that axis. 
+
+![02_extrude](https://github.com/Digital-Media/sco_2023/assets/116873186/1d8d5499-cbb8-4997-8ef3-9d73ed77e746)
+
+Note:
+- 1 unit in Blender is 1 m in the real world for the given tutorial.
+- To prevent the drone from flying into the ground, start with the first vertex in (0,0,0) and model upwards.
+- To connect two vertices that already exist, select them and press _f_.
+
+### d) export the object
+Once you are finished modeling your object, export it as an OBJ file _File -> Export -> Wavefront (.obj)_.
+When exporting, ensure that none of the checkboxes is ticked as shown in the image.
+
+![export](https://github.com/Digital-Media/sco_2023/assets/116873186/d30ad004-7bea-4d72-b3f0-1705c4b52fe4)
+
+
+### e) check if lines are in the correct format
+For the drone to be able to fly the path of the object, the end point of one line has to be the start point of the next line. To ensure this is the case, open the OBJ file using a text editor and adapt accordingly if needed.
+![fixed lines](https://github.com/Digital-Media/sco_2023/assets/116873186/37a29e6a-8909-4ebe-ae59-6341d04df0bd)
+
 
 ## 5. Read the OBJ file and fly the path
 Create a new Python file with the following code. It allows the user to select an obj file from the file explorer. The drone then flies the path defined in the obj file. Only files with one connected line work.
