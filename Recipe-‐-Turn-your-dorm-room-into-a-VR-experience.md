@@ -1,0 +1,81 @@
+# Requirements
+
+- Meta Quest 2 or newer with Developer Mode activated.
+- Working connection between Headset and PC via Link Cable (see https://www.meta.com/de-de/help/quest/articles/headsets-and-accessories/oculus-link/set-up-link/).
+- Godot 4.x installed, download it here: https://godotengine.org/download/ (I am using version 4.2)
+- Android Studio and Open JDK17 installed for exporting the project (see https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html for requirements)
+- Basic familiarity with the Godot Engine and GDScript is beneficial.
+- Tape measure, (squared) paper, pen for measuring and sketching the room
+
+## Prerequisites
+
+- Download two hand models (`left_hand.glb` and `right_hand.glb`) which we will later use for hand tracking from this repo: https://github.com/JoeLudwig/xrsandbox/tree/master/projects/xrsandbox/assets/models/valve_hand_models
+
+## Why Godot?
+
+Godot is an open-source game engine that is free to use and is famous for being lightweight and having a small executable size. The basic setup for a XR game can be done in less than 2 minutes and doesn't require 3rd party plugins or assets. I find the setup process for Unity to be very tedious because of the large amount of plugins and APIs for XR development. In my experience there is always some problem popping up when setting up a project.
+Additionally Godot is just great for tinkering around with ideas because of its straight forward node-based system and the easy-to-use scripting language GDScript (which is syntax-wise VERY similar to Python).
+
+## Setting up the project
+
+Start the Godot Engine, now the Project Manager should open. Click on `New`. Select a Project Path and Project Name of your choice, the `Forward+` Renderer is fine for our purposes. Click on `Create & Edit`. Now the Engine opens.
+
+Go into `Project->Project Settings`. Under `XR` click on `OpenXR`. Set `Enabled` to true. Click on `Shaders` and set `Enabled` to true. On the bottom right of the `Project Settings` window click on `Save & Restart`, now the Engine restarts and applies the changes.
+
+In the `Scene` view, click on `Create Node3D` to create the root note. Select the Node3D node and click on the `+` icon. Now you can search for `"XROrigin3D"` and add the node. Under the `XROrigin3D` node add a `XRCamera3D` node. Now the most basic setup is done. You can try to start the game. If everything is setup correctly you should be able to look around and see the floor we added before.
+
+Attach a script to your root node. I called it `Main`. Add the following code into the script. This tries to find an OpenXR instance, in our case the Meta Quest, then V-Sync is disabled and the device is used as a viewport.
+
+```GDScript
+extends Node3D
+
+var xr_interface: XRInterface
+
+func _ready():
+    xr_interface = XRServer.find_interface("OpenXR")
+    if xr_interface and xr_interface.is_initialized():
+        print("OpenXR initialized successfully")
+
+        # Turn off v-sync!
+        DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+        # Change our main viewport to output to the HMD
+        get_viewport().use_xr = true
+    else:
+        print("OpenXR not initialized, please check if your headset is connected")
+```
+
+## Adding Hand Tracking
+
+Create two `OpenXRHand` nodes. The `OpenXRHand` nodes automatically receive the information from the headsets handtracking information. Click on the first `OpenXRHand` node and set `Hand` to `"Left"`, do the same for the second one but set its `Hand` property to `"Right"`.
+
+Create a new folder `models` in the file system and drag and drop `right_hand.glb` and `left_hand.glb` in there. When they are finished importing, drag `left_hand.glb` onto the left-hand OpenXRHand node, do the same with `right_hand.glb` and the right-hand OpenXRHand node. Now right-click on the newly added nodes and activate `Editable Children`. This exposes their subchildren - You should now see a `Skeleton3D` node. Assign each `OpenXRHand` node its respective `Skeleton3D` node under the option `Hand Skeleton`.
+
+Now start the game. If handtracking is activated on your Meta Quest, you should see the hand models properly tracked to your hand movement. Nice job!
+
+## Measuring the room
+
+Now we need to step out of the virutal world for a second. Get your tape measure and start measuring your room. Measure all the walls and all of your furniture. To be able to memorize everything get your piece of paper and make a floor plan with all the widths and lengths. This should be pretty accurate as you want to have a 1:1 representation of your room.
+
+## Building the room in Godot
+
+Once all measurements have been done and we have our floor plan ready we can go back into the Godot Editor. Start building the geometry for your room based on your floor plan. I used simple `MeshInstance3D` nodes for that but if you want to add some physics based objects to interact with into your game, you can add colliders to the meshes.
+
+## Running the game on the Meta Quest
+
+Let's try out if our virtual room is perfectly mapped to the real world. For this it is best to export our project as a native application and run it directly on our Quest.
+
+Go to `Editor->Manage Export Templates` and click on `Download and install`. This downloads all necessary Export Templates.
+
+After the the Export Templates are finished downloading go to `Project->Install Android Build Template..`. A confirmation popup will open up. Click on `Install`.
+
+Access the `AssetLib` and search for `Godot OpenXR Vendors`. Download the library and click on `Install` in the popup. The vendors plugin needs to be enabled before the export settings become accessible. Open Project and select `Project Settings..`. Go to the `Plugins` tab. Enable the `GodotOpenXRVendors` plugin.
+
+Now we can go to the Export Settings in `Project->Export`. Click on `Add..`.
+
+Maybe you encounter this error in the Export settings: "A valid android SDK path is required in Editor settings". To tackle this problem, go to `Editor->Editor Settings->Android` and add your Android SDK Path, which can be found in `"C:/Users/youruser/appdata/Local/Android/Sdk"`
+
+The last step is to create a export preset for our Quest Device.
+Open `Project` and select `Export..`. Click on `Add..` and select `Android`. Next change the name of the export preset for the device you're setting this up for, say `Meta Quest` and enable `Use Gradle Build`. Also make sure to enable `Runnable` for using one-click deploy. Under `XR Feature` change the `XR Mode` to `OpenXR`. Scroll to the bottom of the list and you'll find additional Meta XR Features. Set `Hand Tracking` to optional, this enables us to use hand tracking in our application.
+
+Now we can run the project with remote debug. The cool thing is, that everything is now executed on the headset instead of the computer. This means, we can unplug our USB cable from the Headset and go around freely.
