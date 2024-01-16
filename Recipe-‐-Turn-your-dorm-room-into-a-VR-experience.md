@@ -1,4 +1,12 @@
 # Intro
+## What we will build
+
+This recipe will show you how to build a 1:1 replica of your room/apartment and move inside of it both in the virtual and the physical world. You will learn how to setup XR games with Godot and run them on an Meta Quest device. In the end you will have an interactive replica of your room.
+
+***
+
+Note that some things won't be explained too much in detail, so if you have no experience with the Godot Engine you might have to look some things up.
+
 ## Requirements
 
 - Meta Quest 2 or newer with Developer Mode activated.
@@ -191,3 +199,87 @@ If you are connected with AirLink you have to press the Oculus Button before you
 ![image](https://github.com/Digital-Media/sco_2023/assets/63262458/f872fc4b-bd05-43bc-ae5e-74d395f0ed40)
 
 If everything worked correctly your virtual world should be aligned with the real world. (Some minor offsets can't be avoided) Congrats!
+
+## Adding some interactivity
+
+Now that we can finally move around in our own virtual room we have to do something cool with it that is (probably) not possible in the physical world. I added a window to my room. Then I downloaded some [cool free space assets](https://kenney.nl/assets/space-kit) from kenney.nl and threw them into my scene, so I can see a nice mars-like scenery when looking out of my window. I also added a `DirectionalLight3D` and a `WorldEnvironment` to the scene to light everything properly. Make sure to create an `Environment` in your `World Environment` and set the Background Mode to `Sky` and add a `Sky`.
+
+![image](https://github.com/Digital-Media/sco_2023/assets/63262458/0e0eedbd-27ce-4ef9-a53e-dca1a788bb96)
+
+
+But what if my room was some kind of spaceship that can roam around on the planet? Let's make it happen. I renamed my `Geometry` node to `Spaceship`. This is where all our room geometry is in.
+
+Create a new scene called `Button`. Give it a `MeshInstance3D` with a cylinder shape to make it look like a button. Then add a `Area3D` node and under that a `CollisionShape3D` node with the same parameters as the mesh instance shape. We need this in order to detect an interaction with the players hands.
+
+![image](https://github.com/Digital-Media/sco_2023/assets/63262458/d363aaad-c884-49db-9849-0702099bb2c4)
+
+Now add a script to the button, I called it `Button`. Click on the `Area3D` node and go to the tab `Node` besides the inspector. Connect the signals `area_entered` and `area_exited` to your main scene node `Button`. Now two functions should have be added to your `Button` script: `_on_area_3d_area_entered(area)` and `_on_area_3d_area_exited(area)`. These get triggered whenever something enters the Collision Shape of the Button.
+
+![image](https://github.com/Digital-Media/sco_2023/assets/63262458/ca9ff254-54d9-4db5-833e-5c7f6f14bd77)
+
+Change the `Button` script to follwing implementation. This adds two signals that are emitted from the button whenever something enters or leaves the button, signalling a button press or a button release.
+
+```GDScript
+extends Node3D
+
+signal button_pressed()
+signal button_released()
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	
+	pass
+
+func _on_area_3d_area_entered(area):
+	button_pressed.emit()
+
+
+func _on_area_3d_area_exited(area):
+	button_released.emit()
+```
+
+Add two buttons into the scene. I added them into `Spaceship/Furniture`. Move them somewhere where you can properly press them. In my case, they are on my desk.
+
+Now we need to add an `Area3D` node to our `right_hand` and `left_hand` meshes which are subnodes of `OpenXRHand` and `OpenXRHand2`. Then add a `CollissionShape3D` under both `Area3D` nodes. Give them a cube shape with size (0.1,0.1,0.1) or (0.2,0.2,0.2). This is the bounding box of our hands. When this shape enters the button, the `button_pressed` and `button_released` signals will be emitted.
+
+The last thing we have to do is to add a script to our `Spaceship` node. I call the script `Spaceship`. What this script does is listening for the signals emitted by the buttons and moving the whole spaceship (which is actually just a room) forwards or backwards. The script should look something like this:
+
+```GDScript
+extends Node3D
+
+var speed = 0.0
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	$Furniture/ButtonForwards.connect("button_pressed", _move_forwards)
+	$Furniture/ButtonForwards.connect("button_released", _stop)
+	
+	$Furniture/ButtonBackwards.connect("button_pressed", _move_backwards)
+	$Furniture/ButtonBackwards.connect("button_released", _stop)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	translate(Vector3(0, 0, speed * delta))
+
+func _move_forwards():
+	speed = -1.0
+
+func _move_backwards():
+	speed = 1.0
+
+func _stop():
+	speed = 0.0
+```
+
+Now everything is set. Let's try it out!
+
+https://github.com/Digital-Media/sco_2023/assets/63262458/99051af7-33ec-4105-930f-b8381ac4b8ca
+
+## Further improvements
+
+My furniture looks kinda blocky, because it is literally just plain blocks. But you could add more elaborate 3D-models for chairs, desks and shelves. You could also add nice textures or images on the walls. You can try to mimic your physical room or theme it completely differently - the possibilities are endless.
