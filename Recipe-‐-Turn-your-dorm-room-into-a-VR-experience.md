@@ -21,11 +21,20 @@ Additionally Godot is just great for tinkering around with ideas because of its 
 
 ## Setting up the project
 
+
+
 Start the Godot Engine, now the Project Manager should open. Click on `New`. Select a Project Path and Project Name of your choice, the `Forward+` Renderer is fine for our purposes. Click on `Create & Edit`. Now the Engine opens.
+
+![1_create_project](https://github.com/Digital-Media/sco_2023/assets/63262458/e81ba276-8156-4e4d-982a-abab3e5d3a2a)
 
 Go into `Project->Project Settings`. Under `XR` click on `OpenXR`. Set `Enabled` to true. Click on `Shaders` and set `Enabled` to true. On the bottom right of the `Project Settings` window click on `Save & Restart`, now the Engine restarts and applies the changes.
 
+![2_enable_open_xr](https://github.com/Digital-Media/sco_2023/assets/63262458/abad2981-0a6f-4fba-b093-78c5fb007c5e)
+
 In the `Scene` view, click on `Create Node3D` to create the root note. Select the Node3D node and click on the `+` icon. Now you can search for `"XROrigin3D"` and add the node. Under the `XROrigin3D` node add a `XRCamera3D` node. Now the most basic setup is done. You can try to start the game. If everything is setup correctly you should be able to look around and see the floor we added before.
+
+![3_create_xr_origin](https://github.com/Digital-Media/sco_2023/assets/63262458/dff82ed3-37b3-45e5-ac42-07c2709f8567)
+
 
 Attach a script to your root node. I called it `Main`. Add the following code into the script. This tries to find an OpenXR instance, in our case the Meta Quest, then V-Sync is disabled and the device is used as a viewport.
 
@@ -53,6 +62,8 @@ func _ready():
 Create two `OpenXRHand` nodes. The `OpenXRHand` nodes automatically receive the information from the headsets handtracking information. Click on the first `OpenXRHand` node and set `Hand` to `"Left"`, do the same for the second one but set its `Hand` property to `"Right"`.
 
 Create a new folder `models` in the file system and drag and drop `right_hand.glb` and `left_hand.glb` in there. When they are finished importing, drag `left_hand.glb` onto the left-hand OpenXRHand node, do the same with `right_hand.glb` and the right-hand OpenXRHand node. Now right-click on the newly added nodes and activate `Editable Children`. This exposes their subchildren - You should now see a `Skeleton3D` node. Assign each `OpenXRHand` node its respective `Skeleton3D` node under the option `Hand Skeleton`.
+
+![6_add_open_xr_hand](https://github.com/Digital-Media/sco_2023/assets/63262458/f3cb61ef-a6af-430f-922d-2e625eb62209)
 
 Now start the game. If handtracking is activated on your Meta Quest, you should see the hand models properly tracked to your hand movement. Nice job!
 
@@ -84,3 +95,5 @@ The last step is to create a export preset for our Quest Device.
 Open `Project` and select `Export..`. Click on `Add..` and select `Android`. Next change the name of the export preset for the device you're setting this up for, say `Meta Quest` and enable `Use Gradle Build`. Also make sure to enable `Runnable` for using one-click deploy. Under `XR Feature` change the `XR Mode` to `OpenXR`. Scroll to the bottom of the list and you'll find additional Meta XR Features. Set `Hand Tracking` to optional, this enables us to use hand tracking in our application.
 
 Now we can run the project with remote debug. The cool thing is, that everything is now executed on the headset instead of the computer. This means, we can unplug our USB cable from the Headset and go around freely.
+![7_run_via_remote_debug](https://github.com/Digital-Media/sco_2023/assets/63262458/6178a59d-051b-429e-9aea-8b0a37fb0f15)
+
