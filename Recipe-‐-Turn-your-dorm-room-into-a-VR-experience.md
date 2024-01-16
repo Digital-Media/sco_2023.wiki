@@ -3,6 +3,8 @@
 
 This recipe will show you how to build a 1:1 replica of your room/apartment and move inside of it both in the virtual and the physical world. You will learn how to setup XR games with Godot and run them on an Meta Quest device. In the end you will have an interactive replica of your room.
 
+![image](https://github.com/Digital-Media/sco_2023/assets/63262458/e0d85ca0-8e87-4cd0-b0c0-b698dd2834de)
+
 ***
 
 Note that some things won't be explained too much in detail, so if you have no experience with the Godot Engine you might have to look some things up.
