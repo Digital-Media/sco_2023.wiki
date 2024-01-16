@@ -178,8 +178,14 @@ Yay! It works. Your view should now look similar to mine:
 
 https://github.com/Digital-Media/sco_2023/assets/63262458/fdbb1863-9324-4304-aebf-ccd31032462b
 
-But the real position is not mapped to our virtual position. This is where our previous origin positioning comes in handy.
+But wait.. the real world position is not correctly mapped to our virtual position. This is where our previous origin positioning comes in handy. Put your headset on the floor on the spot that you previously marked with your tape.
+
+Now it depends if you are connected via AirLink or Remote Debug. If you are connected via Remote Debug just keep the Oculus Button pressed for a while. This should trigger the recentering.
 
 ![oculus_button](https://github.com/Digital-Media/sco_2023/assets/63262458/2563c98f-5309-41ff-82b9-4cdd0c118fc9)
+
+If you are connected with AirLink you have to press the Oculus Button before you put the headset on the marked spot and click the "Reset view" button in the AirLink menu. Now put the headset on the marked spot and press any button.
+
 ![image](https://github.com/Digital-Media/sco_2023/assets/63262458/f872fc4b-bd05-43bc-ae5e-74d395f0ed40)
 
+If everything worked correctly your virtual world should be aligned with the real world. (Some minor offsets can't be avoided) Congrats!
