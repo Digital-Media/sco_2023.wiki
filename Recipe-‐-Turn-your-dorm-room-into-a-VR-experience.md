@@ -1,4 +1,5 @@
-# Requirements
+# Intro
+## Requirements
 
 - Meta Quest 2 or newer with Developer Mode activated.
 - Working connection between Headset and PC via Link Cable (see https://www.meta.com/de-de/help/quest/articles/headsets-and-accessories/oculus-link/set-up-link/).
@@ -7,11 +8,11 @@
 - Basic familiarity with the Godot Engine and GDScript is beneficial.
 - Tape measure, (squared) paper, pen for measuring and sketching the room
 
-# Prerequisites
+## Prerequisites
 
 - Download two hand models (`left_hand.glb` and `right_hand.glb`) which we will later use for hand tracking from this repo: https://github.com/JoeLudwig/xrsandbox/tree/master/projects/xrsandbox/assets/models/valve_hand_models
 
-# Why Godot?
+## Why Godot?
 
 Godot is an open-source game engine that is free to use and is famous for being lightweight and having a small executable size. The basic setup for a XR game can be done in less than 2 minutes and doesn't require 3rd party plugins or assets. I find the setup process for Unity to be very tedious because of the large amount of plugins and APIs for XR development. In my experience there is always some problem popping up when setting up a project.
 Additionally Godot is just great for tinkering around with ideas because of its straight forward node-based system and the easy-to-use scripting language GDScript (which is syntax-wise VERY similar to Python).
