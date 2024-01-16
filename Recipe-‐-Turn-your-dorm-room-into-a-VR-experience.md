@@ -72,7 +72,7 @@ Now we need to step out of the virutal world for a second. Get your tape measure
 
 ![weapons_of_choice](https://github.com/Digital-Media/sco_2023/assets/63262458/bd9f422f-fcc6-47fc-a0eb-99d9583bdbee)
 
-Measure all the walls and all of your furniture. To be able to memorize everything get your piece of paper and make a floor plan with all the widths and lengths. This should be pretty accurate as you want to have a 1:1 representation of your room. Also write down your wall height and your furniture height.
+Measure all the walls and all of your furniture. To be able to memorize everything get your piece of paper and make a floor plan with all the widths and lengths. This should be pretty accurate as you want to have a 1:1 representation of your room. Also write down your wall height and your furniture heights.
 
 ![floorplan](https://github.com/Digital-Media/sco_2023/assets/63262458/0bb7348f-ea13-49c0-ae14-c3f2b8a120f2)
 
@@ -88,9 +88,62 @@ This is what my result looks like:
 
 You can see that I structured my meshes a little bit. You can create simple `Node3D` nodes to group your meshes.
 
-## Running the game on the Meta Quest
+## Set your origin
 
-Let's try out if our virtual room is perfectly mapped to the real world. For this it is best to export our project as a native application and run it directly on our Quest.
+Now you need to set your origin which is the starting point in your game. The starting point has to be the same in the real world as in the virtual world. If this is not the case the position in the virutal world doesn't correspond to your position in the physical world and everything will be off. Get your tape and mark a spot on your floor with it. This will be your origin point. Get your tape measure and determine the position of your origin. Now you have to set the position of your `XROrigin3D` node to this exact position.
+
+Sometimes when starting the game, our position doesn't match the origin or we want to recenter our origin. This is why we have to make a small adjustment to our `Main` script.
+
+We have to listen for the `pose_recentered` signal that our `XRInterface` emits when the player presses the Oculus button for 2 seconds or when a reset is triggered in the menu. Connect to the signal in the `_ready` function.
+
+```GDScript
+xr_interface.pose_recentered.connect(_recenter_requested)
+```
+Now add a `_recenter_requested` method which is called whenever the signal is received.
+
+```GDScript
+func _recenter_requested() -> void:
+	XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)
+```
+
+Your `Main` script should now look something like this:
+
+```GDScript
+extends Node3D
+
+var xr_interface: XRInterface
+
+func _ready():
+	xr_interface = XRServer.find_interface("OpenXR")
+	if xr_interface and xr_interface.is_initialized():
+		print("OpenXR initialized successfully")
+		xr_interface.pose_recentered.connect(_recenter_requested)
+
+		# Turn off v-sync!
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+		# Change our main viewport to output to the HMD
+		get_viewport().use_xr = true
+		
+	else:
+		print("OpenXR not initialized, please check if your headset is connected")
+
+func _recenter_requested() -> void:
+	XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)
+```
+
+## Running the game (wirelessly)
+
+Let's try out if our virtual room is perfectly mapped to the real world. For this it is we have two options:
+
+1. Exporting the project as a native application and run it directly on our Quest.
+2. Running the game via AirLink.
+
+You can choose one of these options.
+
+### 1. Running the game on the Meta Quest
+
+For running the game directly on the Meta Quest we have to export it to Android.
 
 Go to `Editor->Manage Export Templates` and click on `Download and install`. This downloads all necessary Export Templates.
 
@@ -98,14 +151,23 @@ After the the Export Templates are finished downloading go to `Project->Install 
 
 Access the `AssetLib` and search for `Godot OpenXR Vendors`. Download the library and click on `Install` in the popup. The vendors plugin needs to be enabled before the export settings become accessible. Open Project and select `Project Settings..`. Go to the `Plugins` tab. Enable the `GodotOpenXRVendors` plugin.
 
+![xr_enable_vendors_plugin](https://github.com/Digital-Media/sco_2023/assets/63262458/d10724bf-a1aa-4d31-b36f-733022839717)
+
 Now we can go to the Export Settings in `Project->Export`. Click on `Add..`.
 
 Maybe you encounter this error in the Export settings: "A valid android SDK path is required in Editor settings". To tackle this problem, go to `Editor->Editor Settings->Android` and add your Android SDK Path, which can be found in `"C:/Users/youruser/appdata/Local/Android/Sdk"`
 
 The last step is to create a export preset for our Quest Device.
-Open `Project` and select `Export..`. Click on `Add..` and select `Android`. Next change the name of the export preset for the device you're setting this up for, say `Meta Quest` and enable `Use Gradle Build`. Also make sure to enable `Runnable` for using one-click deploy. Under `XR Feature` change the `XR Mode` to `OpenXR`. Scroll to the bottom of the list and you'll find additional Meta XR Features. Set `Hand Tracking` to optional, this enables us to use hand tracking in our application.
+Open `Project` and select `Export..`. Click on `Add..` and select `Android`. Next change the name of the export preset for the device you're setting this up for, say `Meta Quest` and enable `Use Gradle Build`. Also make sure to enable `Runnable` for using one-click deploy. Under `XR Feature` change the `XR Mode` to `OpenXR`.
+
+![android_meta_quest](https://github.com/Digital-Media/sco_2023/assets/63262458/7ba79e06-184b-4188-9304-f1162d788ccc)
+
+Scroll to the bottom of the list and you'll find additional Meta XR Features. Set `Hand Tracking` to optional, this enables us to use hand tracking in our application.
 
 Now we can run the project with remote debug. The cool thing is, that everything is now executed on the headset instead of the computer. This means, we can unplug our USB cable from the Headset and go around freely.
 
 ![7_run_via_remote_debug](https://github.com/Digital-Media/sco_2023/assets/63262458/6178a59d-051b-429e-9aea-8b0a37fb0f15)
 
+### 2. Running the game via AirLink
+
+### Recentering
