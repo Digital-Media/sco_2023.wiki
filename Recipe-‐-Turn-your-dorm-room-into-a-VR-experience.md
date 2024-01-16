@@ -171,3 +171,12 @@ Now we can run the project with remote debug. The cool thing is, that everything
 ### 2. Running the game via AirLink
 
 ### Recentering
+
+Yay! It works. Your view should now look similar to mine:
+
+https://github.com/Digital-Media/sco_2023/assets/63262458/fdbb1863-9324-4304-aebf-ccd31032462b
+
+But the real position is not mapped to our virtual position. This is where our previous origin positioning comes in handy.
+
+![oculus_button](https://github.com/Digital-Media/sco_2023/assets/63262458/2563c98f-5309-41ff-82b9-4cdd0c118fc9)
+
