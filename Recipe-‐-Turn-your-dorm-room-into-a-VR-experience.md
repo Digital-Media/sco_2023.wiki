@@ -106,5 +106,6 @@ The last step is to create a export preset for our Quest Device.
 Open `Project` and select `Export..`. Click on `Add..` and select `Android`. Next change the name of the export preset for the device you're setting this up for, say `Meta Quest` and enable `Use Gradle Build`. Also make sure to enable `Runnable` for using one-click deploy. Under `XR Feature` change the `XR Mode` to `OpenXR`. Scroll to the bottom of the list and you'll find additional Meta XR Features. Set `Hand Tracking` to optional, this enables us to use hand tracking in our application.
 
 Now we can run the project with remote debug. The cool thing is, that everything is now executed on the headset instead of the computer. This means, we can unplug our USB cable from the Headset and go around freely.
+
 ![7_run_via_remote_debug](https://github.com/Digital-Media/sco_2023/assets/63262458/6178a59d-051b-429e-9aea-8b0a37fb0f15)
 
