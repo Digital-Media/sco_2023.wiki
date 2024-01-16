@@ -86,7 +86,9 @@ This is what my result looks like:
 
 ![image](https://github.com/Digital-Media/sco_2023/assets/63262458/5fa640c8-4aeb-4ab3-bb3f-67439af52dbd)
 
-You can see that I structured my meshes a little bit. You can create simple `Node3D` nodes to group your meshes.
+You can see that I structured my meshes a little bit. You can create simple `Node3D` nodes to group your meshes. I also added a `SpotLight3D` light, but you can add whatever you want.
+
+You can already add some textures or materials to the walls and the floor to theme it a little bit.
 
 ## Set your origin
 
