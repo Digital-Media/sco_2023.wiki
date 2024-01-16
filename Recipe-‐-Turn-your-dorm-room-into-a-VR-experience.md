@@ -21,8 +21,6 @@ Additionally Godot is just great for tinkering around with ideas because of its 
 
 ## Setting up the project
 
-
-
 Start the Godot Engine, now the Project Manager should open. Click on `New`. Select a Project Path and Project Name of your choice, the `Forward+` Renderer is fine for our purposes. Click on `Create & Edit`. Now the Engine opens.
 
 ![1_create_project](https://github.com/Digital-Media/sco_2023/assets/63262458/e81ba276-8156-4e4d-982a-abab3e5d3a2a)
@@ -34,7 +32,6 @@ Go into `Project->Project Settings`. Under `XR` click on `OpenXR`. Set `Enabled`
 In the `Scene` view, click on `Create Node3D` to create the root note. Select the Node3D node and click on the `+` icon. Now you can search for `"XROrigin3D"` and add the node. Under the `XROrigin3D` node add a `XRCamera3D` node. Now the most basic setup is done. You can try to start the game. If everything is setup correctly you should be able to look around and see the floor we added before.
 
 ![3_create_xr_origin](https://github.com/Digital-Media/sco_2023/assets/63262458/dff82ed3-37b3-45e5-ac42-07c2709f8567)
-
 
 Attach a script to your root node. I called it `Main`. Add the following code into the script. This tries to find an OpenXR instance, in our case the Meta Quest, then V-Sync is disabled and the device is used as a viewport.
 
@@ -71,7 +68,13 @@ Now start the game. If handtracking is activated on your Meta Quest, you should 
 
 ## Measuring the room
 
-Now we need to step out of the virutal world for a second. Get your tape measure and start measuring your room. Measure all the walls and all of your furniture. To be able to memorize everything get your piece of paper and make a floor plan with all the widths and lengths. This should be pretty accurate as you want to have a 1:1 representation of your room.
+Now we need to step out of the virutal world for a second. Get your tape measure and start measuring your room.
+
+![weapons_of_choice](https://github.com/Digital-Media/sco_2023/assets/63262458/bd9f422f-fcc6-47fc-a0eb-99d9583bdbee)
+
+Measure all the walls and all of your furniture. To be able to memorize everything get your piece of paper and make a floor plan with all the widths and lengths. This should be pretty accurate as you want to have a 1:1 representation of your room. Also write down your wall height and your furniture height.
+
+![floorplan](https://github.com/Digital-Media/sco_2023/assets/63262458/0bb7348f-ea13-49c0-ae14-c3f2b8a120f2)
 
 ## Building the room in Godot
 
