@@ -68,7 +68,7 @@ Now start the game. If handtracking is activated on your Meta Quest, you should 
 
 ## Measuring the room
 
-Now we need to step out of the virutal world for a second. Get your tape measure and start measuring your room.
+Now we need to step out of the virutal world for a second. Get your tape measure and start measuring your room (or your entire apartment if you are really motivated).
 
 ![weapons_of_choice](https://github.com/Digital-Media/sco_2023/assets/63262458/bd9f422f-fcc6-47fc-a0eb-99d9583bdbee)
 
@@ -76,9 +76,17 @@ Measure all the walls and all of your furniture. To be able to memorize everythi
 
 ![floorplan](https://github.com/Digital-Media/sco_2023/assets/63262458/0bb7348f-ea13-49c0-ae14-c3f2b8a120f2)
 
-## Building the room in Godot
+## Blocking out the room in Godot
 
 Once all measurements have been done and we have our floor plan ready we can go back into the Godot Editor. Start building the geometry for your room based on your floor plan. I used simple `MeshInstance3D` nodes for that but if you want to add some physics based objects to interact with into your game, you can add colliders to the meshes.
+
+You will need to calculate the placement of your wall and furniture objects based on their sizes, but with basic middle-school geometry knowledge this should be no problem.
+
+This is what my result looks like:
+
+![image](https://github.com/Digital-Media/sco_2023/assets/63262458/5fa640c8-4aeb-4ab3-bb3f-67439af52dbd)
+
+You can see that I structured my meshes a little bit. You can create simple `Node3D` nodes to group your meshes.
 
 ## Running the game on the Meta Quest
 
