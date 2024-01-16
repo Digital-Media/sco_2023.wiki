@@ -172,6 +172,8 @@ Now we can run the project with remote debug. The cool thing is, that everything
 
 ### 2. Running the game via AirLink
 
+This is pretty straight forward and as you have already established a connection with QuestLink this should be done really quickly. Make sure that your computer and your Meta Quest are connected to the same network. Now go to the quick settings on your Quest device, go to "Quest Link" and enable "Use Arilink". Your computer should now show up as a device. Now all there is left to do is to connect and to start the game in Godot.
+
 ### Recentering
 
 Yay! It works. Your view should now look similar to mine:
