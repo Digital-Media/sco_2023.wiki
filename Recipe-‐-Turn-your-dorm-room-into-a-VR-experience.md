@@ -7,14 +7,16 @@
 - Basic familiarity with the Godot Engine and GDScript is beneficial.
 - Tape measure, (squared) paper, pen for measuring and sketching the room
 
-## Prerequisites
+# Prerequisites
 
 - Download two hand models (`left_hand.glb` and `right_hand.glb`) which we will later use for hand tracking from this repo: https://github.com/JoeLudwig/xrsandbox/tree/master/projects/xrsandbox/assets/models/valve_hand_models
 
-## Why Godot?
+# Why Godot?
 
 Godot is an open-source game engine that is free to use and is famous for being lightweight and having a small executable size. The basic setup for a XR game can be done in less than 2 minutes and doesn't require 3rd party plugins or assets. I find the setup process for Unity to be very tedious because of the large amount of plugins and APIs for XR development. In my experience there is always some problem popping up when setting up a project.
 Additionally Godot is just great for tinkering around with ideas because of its straight forward node-based system and the easy-to-use scripting language GDScript (which is syntax-wise VERY similar to Python).
+
+# Setup
 
 ## Setting up the project
 
@@ -52,6 +54,8 @@ Create two `OpenXRHand` nodes. The `OpenXRHand` nodes automatically receive the 
 Create a new folder `models` in the file system and drag and drop `right_hand.glb` and `left_hand.glb` in there. When they are finished importing, drag `left_hand.glb` onto the left-hand OpenXRHand node, do the same with `right_hand.glb` and the right-hand OpenXRHand node. Now right-click on the newly added nodes and activate `Editable Children`. This exposes their subchildren - You should now see a `Skeleton3D` node. Assign each `OpenXRHand` node its respective `Skeleton3D` node under the option `Hand Skeleton`.
 
 Now start the game. If handtracking is activated on your Meta Quest, you should see the hand models properly tracked to your hand movement. Nice job!
+
+# Creating the virtual version of the room
 
 ## Measuring the room
 
