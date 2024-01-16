@@ -1,6 +1,4 @@
-# !!!WORK IN PROGRESS!!!
-
-In this project, we will have a look at how the Tello drone from DJI can be programmed using Python. In the end, we will have an application where the drone will fly along the path specified in an OBJ file, to create light paintings.
+In this project, we will have a look at how the Tello drone from DJI can be programmed using Python. In the end, we will implement an application where the drone will fly along the path specified in an OBJ file, to create light paintings.
 
 
 # What you will need:
@@ -8,7 +6,7 @@ In this project, we will have a look at how the Tello drone from DJI can be prog
 * a Tello drone
 * four small lights you can mount onto the drone
 * a PC with a wifi adapter
-* a camera
+* a camera + a way to create long exposure images (see [Step #6](https://github.com/Digital-Media/sco_2023/assets/116873186/a775075c-f754-4bda-a147-f04370d6b211))
 * a room with enough space and light
 * (Blender or a similar application)
 
@@ -161,7 +159,7 @@ tk.Tk().withdraw()
 filename = askopenfilename(filetypes=[("OBJ files", "*.obj")])
 ```
 
-Afterwards, the file content is read. The structure of the OBJ file is used to retrieve the required data. It iterates through each line, and if the line starts with 'v' (vertex), the vertex information is stored in an array. If the line starts with 'l' (line), the vertices are appended to another array storing all vertices in the order that the drone should fly by them. TODO: change the way of reading the lines and check for one consistent line, might be that the lines are not in the correct order?
+Afterwards, the file content is read. The structure of the OBJ file is used to retrieve the required data. It iterates through each line, and if the line starts with 'v' (vertex), the vertex information is stored in an array. If the line starts with 'l' (line), the vertices are appended to another array storing all vertices in the order that the drone should fly by them.
 ```
 # read data from obj file
 vertices = []
@@ -206,9 +204,18 @@ tello.land()
 ```
 
 ## 6. Capture the image
-To capture the long light painting I used the Slow Shutter app on an iPhone. This app allows you to create long-exposure photography easily with the iPhone. Alternatively, you could capture a video and combine the frames into an image in Photoshop as explained in this video [https://www.youtube.com/watch?v=amC606SLxCg](https://www.youtube.com/watch?v=amC606SLxCg).
+To capture the long exposure image I used the Slow Shutter app on an iPhone. This app allows you to create long-exposure photography easily with the iPhone. Alternatively, you could capture a video and combine the frames into an image in Photoshop as explained in this video [https://www.youtube.com/watch?v=amC606SLxCg](https://www.youtube.com/watch?v=amC606SLxCg).
 
 # Examples
+The diamond from the obj creation description above ended up not working at all, as one can see in the two images below. The accuracy with which the drone could be navigated by the Python API was not that good. I have not yet figured out why that is the case. Recalibrating the drone did not help, different lighting and removing the mounted lights at all did not change anything about it either.
 
-TODO ADD
-it does not work great... maybe it will work better in daylight
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/3448f618-3642-4966-bf8d-4c9a29c4ef5a" height="500">
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/1435050a-26c5-4e1b-b11d-fc84192c70cf" height="500">
+
+In the end, some paths that don't require the same point to be crossed twice to look good worked out decently.
+
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/be4f141c-3f4b-42b5-a50b-21134ebb9a24" height="500">
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/2b17c60e-c6ee-4875-b5da-91402a2a72cb" height="500">
+<br>
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/fad069c0-3ec6-4916-b3dd-e8e9f4bb7853" height="500">
+<img src="https://github.com/Digital-Media/sco_2023/assets/116873186/a775075c-f754-4bda-a147-f04370d6b211" height="500">
