@@ -7,7 +7,7 @@ In this project, we will have a look at how the Tello drone from DJI can be prog
 * a PC with a wifi adapter
 * a room with enough space and light
 * (four small lights you can mount onto the drone)
-* a camera + a way to create long exposure images (see [Step #6](https://github.com/Digital-Media/sco_2023/wiki/Recipe-%E2%80%90-Lightpainting-with-drones-%E2%80%90-in-a-bright-environment#6-capture-the-image))
+* a camera + a way to create long exposure images (see [Step #6](#6-capture-the-image))
 * (Blender or a similar application)
 
 ![requiredItems](https://github.com/Digital-Media/sco_2023/assets/116873186/cf3e1e2e-9148-4f68-8b70-d307e0204fa1)
