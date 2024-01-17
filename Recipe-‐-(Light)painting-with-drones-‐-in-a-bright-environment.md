@@ -4,10 +4,10 @@ In this project, we will have a look at how the Tello drone from DJI can be prog
 # What you will need:
 
 * a Tello drone
-* four small lights you can mount onto the drone
 * a PC with a wifi adapter
-* a camera + a way to create long exposure images (see [Step #6](https://github.com/Digital-Media/sco_2023/assets/116873186/a775075c-f754-4bda-a147-f04370d6b211))
 * a room with enough space and light
+* (four small lights you can mount onto the drone)
+* a camera + a way to create long exposure images (see [Step #6](https://github.com/Digital-Media/sco_2023/wiki/Recipe-%E2%80%90-Lightpainting-with-drones-%E2%80%90-in-a-bright-environment#6-capture-the-image))
 * (Blender or a similar application)
 
 ![requiredItems](https://github.com/Digital-Media/sco_2023/assets/116873186/cf3e1e2e-9148-4f68-8b70-d307e0204fa1)
@@ -104,6 +104,9 @@ In case it does not work, make sure the drone is still turned on and your laptop
 ## 3. Mount the lights onto the drone
 For me, it looked something like this. I tried to have the two lights in the front facing towards the camera I would use to capture the image. The two lights in the back were facing the floor, trying to have a bit more lighting on the floor for the Vision Positioning System. For the two lights in the back, it is important to ensure, that they do not cover parts of the Vision Positioning System.
 
+
+note: I later tried flying without the lights, while capturing an image. With the Slow Shutter App this also works, as the white parts of the drone create a path. (See examples at the bottom)
+
 ![lightsOnDrone](https://github.com/Digital-Media/sco_2023/assets/116873186/6641562b-a7d9-4f54-b81e-9f9d6813755b)
 
 ## 4. Create an OBJ file
@@ -133,8 +136,7 @@ Remove duplicate vertices by pressing a and then m. A dialog should pop up, sele
 Once you are finished modeling your object, export it as an OBJ file _File -> Export -> Wavefront (.obj)_.
 When exporting, ensure that none of the checkboxes is ticked as shown in the image.
 
-![export](https://github.com/Digital-Media/sco_2023/assets/116873186/d30ad004-7bea-4d72-b3f0-1705c4b52fe4)
-
+![Untitled (1)](https://github.com/Digital-Media/sco_2023/assets/116873186/909ff55f-437b-43e0-b164-27d1159659fd)
 
 ### f) check if lines are in the correct format
 For the drone to be able to fly the path of the object, the end point of one line has to be the start point of the next line. To ensure this is the case, open the OBJ file using a text editor and adapt accordingly if needed.
@@ -212,7 +214,7 @@ The diamond from the obj creation description above ended up not working at all,
 <img src="https://github.com/Digital-Media/sco_2023/assets/116873186/3448f618-3642-4966-bf8d-4c9a29c4ef5a" height="500">
 <img src="https://github.com/Digital-Media/sco_2023/assets/116873186/1435050a-26c5-4e1b-b11d-fc84192c70cf" height="500">
 
-In the end, some paths that don't require the same point to be crossed twice to look good worked out decently.
+In the end, some paths that don't require the same point to be crossed twice to look good worked out decently. The spiral was captured without any lights mounted to the drone.
 
 <img src="https://github.com/Digital-Media/sco_2023/assets/116873186/be4f141c-3f4b-42b5-a50b-21134ebb9a24" height="500">
 <img src="https://github.com/Digital-Media/sco_2023/assets/116873186/2b17c60e-c6ee-4875-b5da-91402a2a72cb" height="500">
