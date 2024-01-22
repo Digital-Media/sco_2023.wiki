@@ -1,6 +1,7 @@
 Before you start:
 
 Download software and account
+
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
 If you don’t have an account, create one otherwise log in.
@@ -11,6 +12,7 @@ Go through the connection test, change connection if speed is too low.
 
 
 Create an developer account
+
 [https://developer.oculus.com/](https://developer.oculus.com/)
 
 
@@ -27,12 +29,15 @@ For this project unity version 2022.3.16f1 was used.
 Downloads from Unity Asset Store
 
 Meta XR Core SDK: 
+
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-core-sdk-269169](https://assetstore.unity.com/packages/tools/integration/meta-xr-core-sdk-269169)
 
 Meta XR Interaction SDK:
+
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559)
 
 Meta XR Interaction SDK OVR Integration:
+
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014)
 
 Unity Project Setup:
