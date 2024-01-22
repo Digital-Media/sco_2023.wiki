@@ -60,9 +60,14 @@ Select the  “3D (URP) Core” template, name it and create the project.
 ## Unity Packages
 In the editor open “Window > Package Manager” to import the previously downloaded Plugins in the tab “My Assets”
 
+![04 unitypacketmanager](https://github.com/Digital-Media/sco_2023/assets/156300473/b93215f6-3beb-4f4e-8ff1-fdefee203e27)
+
 Add and install “Meta XR Core SDK” and restart unity
 After the restart,  go to“Meta XR Core SDK”  import sample files
 Add “Meta XR Interaction SDK” and “Meta XR Interaction SDK OVR Integration”
+
+![05 unitypacketmanager2](https://github.com/Digital-Media/sco_2023/assets/156300473/baf29ee1-269f-447f-b414-c24dbdf28760)
+
 
 Unity Project Settings
 
