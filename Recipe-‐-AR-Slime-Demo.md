@@ -2,7 +2,18 @@
 
 ## Project Description
 
-TODO
+A simple demo project which utilizes `Niantic Lightship SDK` for `automatic surface detection` and `navigation mesh` creation.
+
+_You have to grant camera access on your smartphone for this demo to work._
+
+Simply hold your smartphone and point it on a surface, preferably with a wall or corner for better detection results.
+After the surface has been created you can see blue squares.
+Touch with your finger on your smartphone on a square to send the agent (Slime) to the desired position.
+
+**Features**
+* Create a navigation mesh on most surfaces
+* Navigate a friendly slime
+* Change the skin of you slime via the settings menu
 
 ## Prerequisites
 
@@ -628,3 +639,16 @@ public class CharacterManager : MonoBehaviour {
 
 1. Click `Build` and select a build folder
 2. Deploy the apk file to your Android device
+
+## Final Results
+Now you have a project which will automatically detect surfaces and create navigation meshes on them which can be used by any type of `NavMesh Agent`.
+
+You can download the build demo on [itch.io](https://danielk0703.itch.io/ar-slime-demo).
+
+### Screenshots
+
+![Default Game View](https://github.com/Digital-Media/sco_2023/assets/3042690/9db889e8-ce43-4519-8862-728dd9055dc9)
+
+![Character Selection View](https://github.com/Digital-Media/sco_2023/assets/3042690/db5f5250-9286-40a3-93e0-d0b499451c52)
+
+![Game View with changed Character](https://github.com/Digital-Media/sco_2023/assets/3042690/5c0cad15-c191-4b62-95fa-df9d118ebb82)
