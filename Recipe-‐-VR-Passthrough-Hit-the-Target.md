@@ -4,7 +4,8 @@ Download software and account
 
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
-![image](https://github.com/Digital-Media/sco_2023/assets/156300473/cb8e4a12-faad-48cd-9c22-70f35f9f1492)
+![01 oculusdl](https://github.com/Digital-Media/sco_2023/assets/156300473/2c1f12f4-2989-4e30-a1c1-16b83fab1f48)
+
 
 
 
