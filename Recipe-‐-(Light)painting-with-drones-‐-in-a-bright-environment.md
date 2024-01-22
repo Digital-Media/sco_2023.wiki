@@ -23,7 +23,7 @@ When working with Python it is good practice to create a local environment for t
 ## 3. Install the required libraries
 After creating the local environment, install the required libraries by running the following command in the terminal: 
 
- `pip install simple_pid matplotlib opencv-python mediapipe djitellopy opencv-contrib-python`
+ `pip install djitellopy`
 
 Ensure you are actually in the local environment; otherwise, the libraries will be installed globally.
 
