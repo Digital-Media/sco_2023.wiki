@@ -73,14 +73,19 @@ Unity Project Settings
 
 Edit > Project Settings > XR Plugin Management
 Click on “Install XR Plugin Management” to install
+
+![06 unityprojectsettings](https://github.com/Digital-Media/sco_2023/assets/156300473/d3742f24-025b-4318-893d-4d0ed5101ca2)
+
 Enable Oculus for PC & Android
 Also add the headset you are using
 
-Unity Build Settings:
+![07 unityprojectsettings2](https://github.com/Digital-Media/sco_2023/assets/156300473/7815356c-b4b0-4e02-8f4d-8170a09f1454)
+
+## Unity Build Settings:
 File > Build Settings switch Build Platform to Android and enable “Development Build”
 Check your headset if “Development Mode” is enabled select the device from the “Run Device” dropdown menu.
 
-Unity Game Scene & Camera Settings
+## Unity Game Scene & Camera Settings
 
 In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser. The camera rig can be found in “ALL” assets in the prefabs folder.
 
