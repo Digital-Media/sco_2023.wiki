@@ -1,6 +1,6 @@
 # Before you start:
 
-## Download software and account
+Download software and account
 
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
