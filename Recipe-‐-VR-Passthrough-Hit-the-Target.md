@@ -10,9 +10,9 @@ Download software and account
 
 If you don’t have an account, create one otherwise log in.
 
-Connect your headset to your pc.
-Options are WIFI or cable, both should be fine.
-Go through the connection test, change connection if speed is too low.
+* Connect your headset to your pc.
+* Options are WIFI or cable, both should be fine.
+* Go through the connection test, change connection if speed is too low.
 
 
 Create an developer account
