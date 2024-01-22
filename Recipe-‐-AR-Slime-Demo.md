@@ -100,7 +100,8 @@ If anything changes in the future you might want to consider following the offic
 ### AR NavMesh Setup
 
 1. Create folder `Shaders`
-    * Add shader `InvisibleMeshWithShadows`
+
+Add shader `InvisibleMeshWithShadows`
 
 ```csharp
 Shader "Unlit/InvisibleMeshWithShadows"
@@ -158,7 +159,7 @@ Shader "Unlit/InvisibleMeshWithShadows"
 }
 ```
 
-    * Add shader `Silhouette`
+Add shader `Silhouette`
 
 ```csharp
 Shader "Custom/Silhouette" { 
@@ -234,7 +235,7 @@ Shader "Custom/Silhouette" {
             
 			Blend SrcAlpha OneMinusSrcAlpha
                
-            //js not sure why i need the to be x2 but it works otherwise teh texture is too dark some sort of colorspace thing?
+            //not sure why we need this to be x2 but it works otherwise the texture is too dark some sort of colorspace thing
 			Material {
                  Diffuse (2,2,2,1)           
 			}
