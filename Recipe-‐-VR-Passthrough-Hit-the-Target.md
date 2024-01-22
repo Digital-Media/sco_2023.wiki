@@ -48,9 +48,14 @@ Meta XR Interaction SDK OVR Integration:
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014)
 
 
+![02 Assetstoremetacore](https://github.com/Digital-Media/sco_2023/assets/156300473/61bd758b-0fee-4420-857b-af8f0287588f)
+
+
 ## Unity Project Setup:
 Create a new project in unity hub
 Select the  “3D (URP) Core” template, name it and create the project.
+
+![03unityhubcreate](https://github.com/Digital-Media/sco_2023/assets/156300473/437f0dc9-d999-4e62-9858-b5b60a1aabd7)
 
 ## Unity Packages
 In the editor open “Window > Package Manager” to import the previously downloaded Plugins in the tab “My Assets”
