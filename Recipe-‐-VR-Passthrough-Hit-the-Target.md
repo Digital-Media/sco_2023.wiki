@@ -1,6 +1,6 @@
 # Before you start:
 
-Download software and account
+## Download software and account
 
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
@@ -19,7 +19,6 @@ If you don’t have an account, create one otherwise log in.
 ## Create an developer account
 
 [https://developer.oculus.com/](https://developer.oculus.com/)
-
 
 
 It is necessary to do a verification, the two options available are to add a credit card or a two factor authentication.
