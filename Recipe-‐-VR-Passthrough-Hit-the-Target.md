@@ -51,8 +51,8 @@ Meta XR Interaction SDK OVR Integration:
 
 
 ## Unity Project Setup:
-Create a new project in unity hub
-Select the  “3D (URP) Core” template, name it and create the project.
+* Create a new project in unity hub
+* Select the  “3D (URP) Core” template, name it and create the project.
 
 ![03unityhubcreate](https://github.com/Digital-Media/sco_2023/assets/156300473/437f0dc9-d999-4e62-9858-b5b60a1aabd7)
 
@@ -88,8 +88,10 @@ Check your headset if “Development Mode” is enabled select the device from t
 
 ## Unity Game Scene & Camera Settings
 
-In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser. 
+In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser.
+
 The camera rig can be found in “ALL” assets in the prefabs folder.
+
 Place the rig into the scene and reset the position to 0/0/0.
 
 ![09 ovrrig](https://github.com/Digital-Media/sco_2023/assets/156300473/cd89a48f-8bb0-42f3-9ad9-6600bc50be1c)
