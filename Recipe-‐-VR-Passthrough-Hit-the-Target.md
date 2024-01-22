@@ -125,13 +125,14 @@ Press “Fix All” and “Apply All”
 
 ## Unity Display Hands:
 
-Get the “OVRHandPrefab” from the prefabs folder
-Add them to the “OVR Camera Rig” under “Left Hand Anchor” & “Right Hand Anchor”
-Check the settings of the  “OVRHandPrefab” for each hand, go to “OVR Skeleton” and enable “Enable Physics Capsule”.
+* Get the “OVRHandPrefab” from the prefabs folder
+* Add them to the “OVR Camera Rig” under “Left Hand Anchor” & “Right Hand Anchor”
+* Check the settings of the  “OVRHandPrefab” for each hand, go to “OVR Skeleton” and enable “Enable Physics Capsule”.
 
 ![15 handsprefabs](https://github.com/Digital-Media/sco_2023/assets/156300473/5c91c00f-aba3-4e01-ac8e-92846f2cf488)
 
 Afterwards Disable “OVR Mesh”, “OVR Mesh Renderer”, and “Skinned Mesh Renderer”
+
 Don’t forget to change the hand type to display the right hand.
 
 ![16 handsprefabshierarchy](https://github.com/Digital-Media/sco_2023/assets/156300473/22ddbbed-f1ec-4fb4-9913-3eba817d028c)
@@ -158,17 +159,19 @@ The target will change color if you hit them.
 
 For this project it was decided to create three scripts:
 
-* Ball Logic script
+* Ball Logic script:
+
 Is mainly to deactivate gravity when grabbed, add force to throw and destroy the object after a certain distance.
 
 ![19 ballLogic](https://github.com/Digital-Media/sco_2023/assets/156300473/b47ec11f-d403-4f2f-bece-332a6edf11b6)
 
-* Target script 
+* Target script:
+
 For changing the color when hit,  activating and deactivating the collision for a brief time after a hit using a Coroutine and change the color back when the target is available again.
 
 ![20 targetlogic](https://github.com/Digital-Media/sco_2023/assets/156300473/6f2375b9-7303-45d4-9f45-995be0750193)
 
-* Game Manager
+* Game Manager:
 
 Responsoble for respawning the balls, drawing the LineRenderer to help aim and the general interaction between the player and the ball.
 
