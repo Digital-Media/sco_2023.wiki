@@ -134,9 +134,270 @@ If anything changes in the future you might want to consider following the offic
 ![Assets1](https://github.com/Digital-Media/sco_2023/assets/45767457/a5024452-11d1-4f74-bdd2-cbd1d8402162)
 
 2. Create a new Script `NavMeshAgentNavigator` in `Scripts` folder
-    * Add the following content to the newly created script (TODO)
+    * Add the following content to the newly created script
+```csharp
+// NavMeshAgentNavigator.cs
+using System.Collections;
+using System.Collections.Generic;
+using Niantic.Lightship.AR.NavigationMesh;
+using UnityEngine;
+
+public class NavMeshAgentNavigator : MonoBehaviour
+{
+    [Header("Agent Settings")]
+    public float walkingSpeed = 3.0f;
+
+    public float jumpDistance = 1;
+    public int jumpPenalty = 2;
+
+    public PathFindingBehaviour pathFindingBehaviour = PathFindingBehaviour.InterSurfacePreferResults;
+
+    [Header("Scene References")]
+    public LightshipNavMeshManager lightshipNavMeshManager;
+
+    private enum AgentNavigationState
+    {
+        Paused,
+        Idle,
+        HasPath
+    }
+
+    private AgentNavigationState state = AgentNavigationState.Idle;
+    private Path path = new(null, Path.Status.PathInvalid);
+
+    private Coroutine actorMoveCoroutine;
+    private Coroutine actorJumpCoroutine;
+
+    private AgentConfiguration agentConfig;
+    private LightshipNavMesh lightshipNavMesh;
+
+    private bool agentReady;
+
+    private IEnumerator Start()
+    {
+        agentConfig = new AgentConfiguration(jumpPenalty, jumpDistance, pathFindingBehaviour);
+
+        yield return new WaitForSeconds(0.1f);
+        lightshipNavMesh = lightshipNavMeshManager.LightshipNavMesh;
+        agentReady = true;
+    }
+
+    private void Update()
+    {
+        if (!agentReady)
+            return;
+
+        switch (state)
+        {
+            case AgentNavigationState.Paused:
+                break;
+
+            case AgentNavigationState.Idle:
+                StayOnNavMesh();
+                break;
+
+            case AgentNavigationState.HasPath:
+                break;
+        }
+    }
+
+    private void StopMoving()
+    {
+        if (actorMoveCoroutine != null)
+            StopCoroutine(actorMoveCoroutine);
+    }
+
+    public void SetDestination(Vector3 destination)
+    {
+        StopMoving();
+
+        if (lightshipNavMesh == null)
+            return;
+
+        lightshipNavMesh.FindNearestFreePosition(transform.position, out Vector3 startOnBoard);
+
+        bool result = lightshipNavMesh.CalculatePath(startOnBoard, destination, agentConfig, out path);
+
+        if (!result)
+            state = AgentNavigationState.Idle;
+        else
+        {
+            state = AgentNavigationState.HasPath;
+            actorMoveCoroutine = StartCoroutine(Move(transform, path.Waypoints));
+        }
+    }
+
+    private void StayOnNavMesh()
+    {
+        if (lightshipNavMesh == null || lightshipNavMesh.Area == 0)
+            return;
+
+        if (lightshipNavMesh.IsOnNavMesh(transform.position, 0.2f))
+            return;
+
+        List<Waypoint> pathToNavMesh = new();
+        lightshipNavMesh.FindNearestFreePosition(transform.position, out Vector3 nearestPosition);
+
+        pathToNavMesh.Add(new Waypoint
+        (
+            transform.position,
+            Waypoint.MovementType.Walk,
+            Utils.PositionToTile(transform.position, lightshipNavMesh.Settings.TileSize)
+        ));
+
+        pathToNavMesh.Add(new Waypoint
+        (
+            nearestPosition,
+            Waypoint.MovementType.SurfaceEntry,
+            Utils.PositionToTile(nearestPosition, lightshipNavMesh.Settings.TileSize)
+        ));
+
+        path = new Path(pathToNavMesh, Path.Status.PathComplete);
+        actorMoveCoroutine = StartCoroutine(Move(transform, path.Waypoints));
+        state = AgentNavigationState.HasPath;
+    }
+
+    private IEnumerator Move(Transform actor, IList<Waypoint> path)
+    {
+        Vector3 startPosition = actor.position;
+        Quaternion startRotation = actor.rotation;
+        float interval = 0.0f;
+        int destIdx = 0;
+
+        while (destIdx < path.Count)
+        {
+            Vector3 destination = path[destIdx].WorldPosition;
+
+            //make sure the destination is on the mesh
+            //LightshipNavMesh is an average height so can be under/over the mesh
+            //the nav agent should always stand on the mesh, so using a ray cast to lift them up/down as they move.
+            Vector3 from = destination + Vector3.up;
+            Vector3 dir = Vector3.down;
+
+            RaycastHit hit;
+
+            if (Physics.Raycast(from, dir, out hit, 100, lightshipNavMesh.Settings.LayerMask))
+            {
+                destination = hit.point;
+            }
+
+            //do i need to jump or walk to the target point
+            if (path[destIdx].Type == Waypoint.MovementType.SurfaceEntry)
+            {
+                yield return new WaitForSeconds(0.5f);
+
+                actorJumpCoroutine = StartCoroutine
+                (
+                    Jump(actor, actor.position, destination)
+                );
+
+                yield return actorJumpCoroutine;
+
+                actorJumpCoroutine = null;
+                startPosition = actor.position;
+                startRotation = actor.rotation;
+            }
+            else
+            {
+                //move on step towards target waypoint
+                interval += Time.deltaTime * walkingSpeed;
+                actor.position = Vector3.Lerp(startPosition, destination, interval);
+            }
+
+            //face the direction we are moving
+            Vector3 lookRotationTarget = (destination - transform.position);
+
+            //ignore up/down we dont want the creature leaning forward/backward.
+            lookRotationTarget.y = 0.0f;
+            lookRotationTarget = lookRotationTarget.normalized;
+
+            //check for bad rotation
+            if (lookRotationTarget != Vector3.zero)
+                transform.rotation = Quaternion.Lerp(startRotation, Quaternion.LookRotation(lookRotationTarget),
+                    interval);
+
+            //have we reached our target position, if so go to the next waypoint
+            if (Vector3.Distance(actor.position, destination) < 0.01f)
+            {
+                startPosition = actor.position;
+                startRotation = actor.rotation;
+                interval = 0;
+                destIdx++;
+            }
+
+            yield return null;
+        }
+
+        actorMoveCoroutine = null;
+        state = AgentNavigationState.Idle;
+    }
+
+    private IEnumerator Jump(Transform actor, Vector3 from, Vector3 to, float speed = 2.0f)
+    {
+        float interval = 0.0f;
+        Quaternion startRotation = actor.rotation;
+        float height = Mathf.Max(0.1f, Mathf.Abs(to.y - from.y));
+        while (interval < 1.0f)
+        {
+            interval += Time.deltaTime * speed;
+            Vector3 rotation = to - from;
+            rotation = Vector3.ProjectOnPlane(rotation, Vector3.up).normalized;
+            if (rotation != Vector3.zero)
+                transform.rotation = Quaternion.Lerp(startRotation, Quaternion.LookRotation(rotation), interval);
+            Vector3 p = Vector3.Lerp(from, to, interval);
+            actor.position = new Vector3
+            (
+                p.x,
+                -4.0f * height * interval * interval +
+                4.0f * height * interval +
+                Mathf.Lerp(from.y, to.y, interval),
+                p.z
+            );
+
+            yield return null;
+        }
+
+        actor.position = to;
+    }
+}
+```
 3. Create a new Script `InputManager` in `Scripts` folder
-    * Add the following content to the newly created script (TODO)
+    * Add the following content to the newly created script
+```csharp
+// InputManager.cs
+using UnityEngine;
+
+public class InputManager : MonoBehaviour
+{
+    [Header("Scene References")]
+    public NavMeshAgentNavigator navMeshAgentNavigator;
+    
+    private void Update()
+    {
+        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended)
+        {
+            // Create ray from the camera and passing through the touch position
+            Ray ray = Camera.main.ScreenPointToRay(Input.GetTouch(0).position);
+            HandleTouchInput(ray);
+        }
+
+        if (Input.GetMouseButtonUp(0))
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            HandleTouchInput(ray);
+        }
+    }
+
+    private void HandleTouchInput(Ray ray)
+    {
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit) && !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
+        {
+            navMeshAgentNavigator.SetDestination(hit.point);
+        }
+    }
+}
+```
 4. Create an empty game object with the name `NavMeshAgent` and set the position to `0, 0, 2`
     * Add the component `NavMeshAgentNavigator`
       * Assign the `LightshipNavMeshManager` to `Lightship Nav Mesh Manager`
@@ -216,7 +477,7 @@ If anything changes in the future you might want to consider following the offic
 ![UIMenuOpenButton](https://github.com/Digital-Media/sco_2023/assets/45767457/50ea297b-926d-44ba-965b-087df4b9aedc)
 
 7. In the `Hierarchy` panel, right-click on the Canvas game object and navigate to `UI > Image` to create a new image
-    * Rename the newly created image to UI Menu Container
+    * Rename the newly created image to `UI Menu Container`
 8. Right-click on the UI Menu Container image in the `Hierarchy` and go to `UI > Image` to add another image as a child
 9. Rename this child image to Menu Background
 10. Adjust the alpha value of the `UI Menu Container` to 130 for semi-transparency and set the color to `black`
@@ -230,7 +491,7 @@ If anything changes in the future you might want to consider following the offic
 
 ![MenuBackground](https://github.com/Digital-Media/sco_2023/assets/45767457/c59a5e34-d3b1-4cee-a74f-c8064f475eab)
 
-15. Select the `Menu Background` in the `Hierarchy panel`
+15. Select the `Menu Background` in the `Hierarchy` panel
 16. Right-click on it and navigate to `UI > Text - TextMeshPro` to create a new Text Mesh Pro text object (move the created TextMesh Pro Folder to the Plugins Folder)
 17. Rename this new object to `Menu Title`
 18. Right-click on the `Menu Background` again and go to `UI > Dropdown - TextMeshPro`
@@ -243,8 +504,8 @@ If anything changes in the future you might want to consider following the offic
 
 ![Menu1](https://github.com/Digital-Media/sco_2023/assets/45767457/7d033012-6ac9-4d7d-9fb6-52e90a917abf)
 
-25. Select the `Continue Button` in the `Hierarchy panel`
-26. In the `Inspector panel`, scroll down to the Button component where you'll find the `OnClick()` event section
+25. Select the `Continue Button` in the `Hierarchy` panel
+26. In the `Inspector` panel, scroll down to the Button component where you'll find the `OnClick()` event section
 27. Click the `+` button to add a new event
 28. Drag the `UI Menu Container` from the `Hierarchy panel` and drop it into the object field of the newly created event
 29. In the function dropdown (No Function selected by default), navigate to `GameObject > SetActive`
@@ -252,15 +513,15 @@ If anything changes in the future you might want to consider following the offic
 
 ![ButtonEvent](https://github.com/Digital-Media/sco_2023/assets/45767457/e25992e9-a7a9-4769-818a-1a4ff9745ec0)
 
-31. Select the `UI Menu Open Button` in the Hierarchy panel and do the same as you did for the Continue Button but set the checkbox to true
+31. Select the `UI Menu Open Button` in the `Hierarchy` panel and do the same as you did for the Continue Button but set the checkbox to true
 32. In the Unity Project panel, right-click in the Assets directory - select `Create > Folder` and name this new folder `Textures`
 33. Navigate into the `Textures` folder you just created
 34. Right-click within the folder, select `Create > Render Texture`
 35. A new render texture will be created in the `Textures` folder rename it to `Slime Preview Texture`
 36. Assign this `Texture` to the `Slime Preview Image` in the `Menu Background`
-37. Select the `UI Menu Container` in the Hierarchy panel
+37. Select the `UI Menu Container` in the `Hierarchy` panel
 38. Right-click on it and choose `Create Empty` to create a new empty GameObject
-39. With the new empty GameObject selected, in the `Inspector panel`, right-click on the `Rect Transform` component and select `Remove Component` to remove it
+39. With the new empty GameObject selected, in the `Inspector` panel, right-click on the `Rect Transform` component and select `Remove Component` to remove it
 40. Rename this GameObject to `Preview Slime Box`
 41. With `Preview Slime Box` selected, right-click on it and choose `3D Object > Cube` to create a new cube
 42. Rename this cube to `Wall` and adjust its position and scale to serve as a wall
@@ -272,13 +533,13 @@ If anything changes in the future you might want to consider following the offic
 48. The Camera should look at the 0,0,0 local position so that when a new object is created within the Preview Slime Box it is in the center of the Render Texture
 49. In the `Project panel` open the `Materials` folder, right-click and navigate to `Create > Material` to create a new material
 50. Rename the newly created material to a descriptive name, such as `Slime Preview Background`
-51. Select the new material to view its properties in the `Inspector panel` in the Shader dropdown menu, select `Unlit > Color`
+51. Select the new material to view its properties in the `Inspector` panel in the Shader dropdown menu, select `Unlit > Color`
 52. Set the color of the material to match the background color of your menu
 
 ![PreviewBox](https://github.com/Digital-Media/sco_2023/assets/45767457/4d49898f-59b1-4c91-9fb0-0735a50c19ce)
 
-53. In the `Hierarchy panel`, locate and select the `-Managers-` GameObject
-54. In the `Inspector panel`, click on the `Add Component` button
+53. In the `Hierarchy` panel, locate and select the `-Managers-` GameObject
+54. In the `Inspector` panel, click on the `Add Component` button
 55. In the search bar that appears, type `CharacterManager` and create a new Script to add it to the `-Managers-` GameObject
 
 ```csharp
@@ -354,7 +615,7 @@ public class CharacterManager : MonoBehaviour {
 }
 ```
 
-56. With the `Character Manager` component now added, you will see various fields in the `Inspector panel`
+56. With the `Character Manager` component now added, you will see various fields in the `Inspector` panel
 57. Assign all the Necessary Objects to the script and it should look like this in the end
 
 ![CharacterManager](https://github.com/Digital-Media/sco_2023/assets/45767457/da1ed6ea-4fef-4d44-b0fd-5d86f60550fb)
