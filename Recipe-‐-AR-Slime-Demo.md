@@ -98,7 +98,7 @@ If anything changes in the future you might want to consider following the offic
 9. Close `Build Settings`
 
 ### AR NavMesh Setup
-
+[ShadersAndMaterials Export](https://drive.google.com/file/d/1Fo_LCknvi_pWcd5AI_dv8FGJb99DNk6G/view?usp=sharing)
 1. Create folder `Shaders`
 
 Add shader `InvisibleMeshWithShadows`
