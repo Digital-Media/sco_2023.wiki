@@ -1,0 +1,132 @@
+Before you start:
+
+Download software and account
+[https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
+
+If you don’t have an account, create one otherwise log in.
+
+Connect your headset to your pc.
+Options are WIFI or cable, both should be fine.
+Go through the connection test, change connection if speed is too low.
+
+
+Create an developer account
+[https://developer.oculus.com/](https://developer.oculus.com/)
+
+
+It is necessary to do a verification the two options available are to add a credit card or a two factor authentication.
+
+Oculus app:
+Restart the app and enable the option “Runtime-Features for Developers”, afterwards enable “Passthrough via Oculus Link”.
+
+Check  if the “Developer Mode” and  “USB Debugging” of the headset is enabled. This is a necessity to play in unity editor.
+
+Unity:
+For this project unity version 2022.3.16f1 was used.
+
+Downloads from Unity Asset Store
+
+Meta XR Core SDK: 
+[https://assetstore.unity.com/packages/tools/integration/meta-xr-core-sdk-269169](https://assetstore.unity.com/packages/tools/integration/meta-xr-core-sdk-269169)
+
+Meta XR Interaction SDK:
+[https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559)
+
+Meta XR Interaction SDK OVR Integration:
+[https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014)
+
+Unity Project Setup:
+Create a new project in unity hub
+Select the  “3D (URP) Core” template, name it and create the project.
+
+Unity Packages
+In the editor open “Window > Package Manager” to import the previously downloaded Plugins in the tab “My Assets”
+
+Add and install “Meta XR Core SDK” and restart unity
+After the restart,  go to“Meta XR Core SDK”  import sample files
+Add “Meta XR Interaction SDK” and “Meta XR Interaction SDK OVR Integration”
+
+Unity Project Settings
+
+Edit > Project Settings > XR Plugin Management
+Click on “Install XR Plugin Management” to install
+Enable Oculus for PC & Android
+Also add the headset you are using
+
+Unity Build Settings:
+File > Build Settings switch Build Platform to Android and enable “Development Build”
+Check your headset if “Development Mode” is enabled select the device from the “Run Device” dropdown menu.
+
+Unity Game Scene & Camera Settings
+
+In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser. The camera rig can be found in “ALL” assets in the prefabs folder.
+
+Place the rig into the scene and reset the position to 0/0/0.
+
+In the  “OVR Manager” there are a few settings which need to be changed.
+Check the “Target Device” enable your headset
+Set “Tracking Origin Type” to Floor Level
+
+The General tab includes Quest features.
+Search for Hand Tracking change it to “Controllers And Hands”
+Next is the "Passthrough Support”, switch to “Required” or “Supported”
+“Hand Tracking Frequency” is set to “Low” by default, change it if you encounter lags or other problems.
+Also “Enable Passthrough” at “Insight Passthrough” 
+
+Get the “OVRPassthroughLayer” script found in the project browser and add it onto the  “OVR Camera Rig”
+In the Inspector,  switch the Placement to “Underlay”
+
+Select  “OVRCameraRig” > “TrackingSpace” > “CenterEyeAnchor”> “Environment”, change the “Background Type” to “Solid Color” and then for the “Background” use full transparency (0/0/0/0) in the inspector.
+
+If there are errors and warnings go to Project settings -> Oculus
+Press “Fix All” and “Apply All” 
+
+
+Unity Display Hands:
+
+Get the “OVRHandPrefab” from the prefabs folder
+Add them to the “OVR Camera Rig” under “Left Hand Anchor” & “Right Hand Anchor”
+Check the settings of the  “OVRHandPrefab” for each hand, go to “OVR Skeleton” and enable “Enable Physics Capsule”.
+Afterwards Disable “OVR Mesh”, “OVR Mesh Renderer”, and “Skinned Mesh Renderer”
+Don’t forget to change the hand type to display the right hand.
+
+
+:
+Unity The Game
+
+For this project i chose a simple “Hit the target with a ball” game.
+For grabbing a ball the gesture pinch was used, release the pinch and the ball will be thrown.
+A table for the balls was added, the balls themselves and three targets which you need to aim at and hit them. If the player hits a target, the target will change its color.
+
+Scripts, materials and prefabs are located in the created folder scripts, mats and prefabs.
+
+
+
+For the project we made prefabs consisting of primitive objects.
+A table (cubes) to contain the balls, the targets (cubes) and the balls (sphere)
+
+Add in total six materials, two for the table and the targets and one for the ball.
+The target will change color if you hit them.
+
+Scripts:
+
+For this project it was decided to create three scripts:
+
+Ball Logic script
+Is mainly to deactivate gravity when grabbed, add force to throw and destroy the object after a certain distance.
+
+
+Target script 
+For changing the color when hit,  activating and deactivating the collision for a brief time after a hit using a Coroutine and change the color back when the target is available again.
+
+
+Game Manager
+
+Responsoble for respawning the balls, drawing the LineRenderer to help aim and the general interaction between the player and the ball.
+
+
+Place the GameManager script in your scene, add BallLogic to the throwables and the Target script belongs on the targets.
+
+
+Now the simple game is complete and you can try to hot your targets.
+
