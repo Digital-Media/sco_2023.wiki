@@ -1,4 +1,4 @@
-Before you start:
+# Before you start:
 
 Download software and account
 
@@ -23,7 +23,7 @@ Create an developer account
 
 It is necessary to do a verification the two options available are to add a credit card or a two factor authentication.
 
-Oculus app:
+# Oculus app:
 Restart the app and enable the option “Runtime-Features for Developers”, afterwards enable “Passthrough via Oculus Link”.
 
 Check  if the “Developer Mode” and  “USB Debugging” of the headset is enabled. This is a necessity to play in unity editor.
