@@ -4,6 +4,7 @@ Download software and account
 
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
+
 If you don’t have an account, create one otherwise log in.
 
 Connect your headset to your pc.
@@ -14,6 +15,7 @@ Go through the connection test, change connection if speed is too low.
 Create an developer account
 
 [https://developer.oculus.com/](https://developer.oculus.com/)
+
 
 
 It is necessary to do a verification the two options available are to add a credit card or a two factor authentication.
@@ -36,9 +38,11 @@ Meta XR Interaction SDK:
 
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-264559)
 
+
 Meta XR Interaction SDK OVR Integration:
 
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014)
+
 
 Unity Project Setup:
 Create a new project in unity hub
