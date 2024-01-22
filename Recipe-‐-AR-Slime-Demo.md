@@ -101,10 +101,329 @@ If anything changes in the future you might want to consider following the offic
 
 1. Create folder `Shaders`
     * Add shader `InvisibleMeshWithShadows`
+
+```csharp
+Shader "Unlit/InvisibleMeshWithShadows"
+{
+    Properties
+    {
+        _Shadowetensity ("Shadow Intensity", Range (0, 1)) = 0.6
+    }
+ 
+    SubShader
+    {
+ 
+        Tags {"Queue"="AlphaTest" }
+ 
+        Pass
+        {
+            Tags {"LightMode" = "ForwardBase" }
+            Cull Back
+          
+
+            Blend SrcAlpha OneMinusSrcAlpha
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma multi_compile_fwdbase
+ 
+            #include "UnityCG.cginc"
+            #include "AutoLight.cginc"
+
+            uniform float _Shadowetensity;
+ 
+            struct v2f
+            {
+                float4 pos : SV_POSITION;  
+                LIGHTING_COORDS(0,1)
+            };
+            v2f vert(appdata_base v)
+            {
+                v2f o;
+                o.pos = UnityObjectToClipPos (v.vertex);
+                TRANSFER_VERTEX_TO_FRAGMENT(o);
+               
+                return o;
+            }
+            fixed4 frag(v2f i) : COLOR
+            {
+                float attenuation = LIGHT_ATTENUATION(i);
+                return fixed4(0,0,0,(1-attenuation)*_Shadowetensity);
+            }
+            ENDCG
+        }
+ 
+    }
+    Fallback "VertexLit"
+}
+```
+
     * Add shader `Silhouette`
+
+```csharp
+Shader "Custom/Silhouette" { 
+	Properties {
+		_Color ("Main Color", Color) = (1.0,1.0,1.0,1.0)
+		_MainTex ("Base (RGB)", 2D) = "white" { }    
+	}
+ 
+    SubShader {
+		Pass {
+			Name "GHOST"
+			Cull Back
+			ZWrite Off           
+			ZTest GEqual
+
+            //if you want to remove the over draw for overlapping items add this stencil buffer.
+            Stencil {
+                Ref 1
+                Comp GEqual
+                Pass Invert
+            }
+            
+            Blend SrcAlpha OneMinusSrcAlpha
+	       
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+
+            #include "UnityCG.cginc"
+    
+            struct appdata {
+                float4 vertex : POSITION;
+                float3 normal : NORMAL;
+                float2 uv : TEXCOORD0;
+            };
+            
+            struct v2f {
+                float4 pos : POSITION;
+                float4 color : COLOR;
+                float2 uv : TEXCOORD0;
+                
+            };
+            
+            v2f vert(appdata v) {
+                v2f o;
+                o.pos = UnityObjectToClipPos(v.vertex);
+                o.uv = v.uv;
+                o.color = float4(1,1,1,1);
+            
+                return o;
+            }
+
+            sampler2D _MainTex;
+            
+            half4 frag(v2f i) :COLOR {
+                //can make these uniforms if you want it controllable.
+                //setting color to 0 will make them a back silhouette, above mixes there colors.
+                //setting alpha to 0 will remove the effect 1 will be a solid mix.
+                float _AlphaAmount = 0.4;
+                float _ColorAmount = 0.05;
+
+                float4 c = tex2D(_MainTex, i.uv)*_ColorAmount;
+                c.a=_AlphaAmount;
+               return c;
+            }
+            ENDCG
+		}
+ 
+		Pass {
+			Name "BASE"
+			ZWrite On
+			ZTest LEqual
+            
+			Blend SrcAlpha OneMinusSrcAlpha
+               
+            //js not sure why i need the to be x2 but it works otherwise teh texture is too dark some sort of colorspace thing?
+			Material {
+                 Diffuse (2,2,2,1)           
+			}
+			Lighting On
+			SetTexture [_MainTex] {
+				constantColor [_Color]
+				Combine texture  * constant
+			}
+	
+		}
+	}
+ 
+	Fallback "Diffuse"
+}
+```
+
 2. Create folder `Materials`
     * Add material `InvisibleMeshWithShadowsMat`
+
+```csharp
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: InvisibleMeshWithShadowsMat
+  m_Shader: {fileID: 4800000, guid: e9a4c4e1418b842fcbd3ef02ec087daa, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _Metallic: 0
+    - _Mode: 0
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
+    - _Shadowetensity: 0.6
+    - _SmoothnessTextureChannel: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _UVSec: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+  m_BuildTextureStacks: []
+```
+
     * Add material `Silhouette`
+
+```csharp
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Silhouette
+  m_Shader: {fileID: 4800000, guid: 768fecefaff8747a19bf3daa524caab7, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ALPHAPREMULTIPLY_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 10
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _Metallic: 0
+    - _Mode: 3
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
+    - _SmoothnessTextureChannel: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _UVSec: 0
+    - _ZWrite: 0
+    m_Colors:
+    - _Color: {r: 0, g: 0.8310709, b: 1, a: 0.3529412}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+  m_BuildTextureStacks: []
+```
+
 3. Create an empty game object with the name `InvisibleMeshPrefab` and set the position to `0, 0, 0`
     * Add the component `Mesh Filter`
     * Add the component `Mesh Renderer`
