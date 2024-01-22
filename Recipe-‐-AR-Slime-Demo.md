@@ -36,7 +36,7 @@ TODO
 3. Change the project title from `Untitled` to `AR Slime Demo`
 4. Copy and save the `API Key` for later use temporarily in a text editor of your choice
 
-## AR Basic Setup
+### AR Basic Setup
 
 If anything changes in the future you might want to consider following the official [Niantic Lightship Documentation](https://lightship.dev/docs/ardk/setup/).
 
@@ -365,5 +365,5 @@ public class CharacterManager : MonoBehaviour {
 
 ## Deployment
 
-1. Click `Build` and set a build folder
+1. Click `Build` and select a build folder
 2. Deploy the apk file to your Android device
