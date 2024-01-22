@@ -530,7 +530,7 @@ public class InputManager : MonoBehaviour
 45. Rename the camera as needed
 46. Assign the `Render Texture` (created previously in the Textures folder) to the `Target Texture` field of the camera
 47. Also remove the `Audio Listener` from the created Camera
-48. The Camera should look at the 0,0,0 local position so that when a new object is created within the Preview Slime Box it is in the center of the Render Texture
+48. The `Camera` should look at the `0,0,0` local position so that when a new object is created within the `Preview Slime Box` it is in the center of the `Render Texture`
 49. In the `Project panel` open the `Materials` folder, right-click and navigate to `Create > Material` to create a new material
 50. Rename the newly created material to a descriptive name, such as `Slime Preview Background`
 51. Select the new material to view its properties in the `Inspector` panel in the Shader dropdown menu, select `Unlit > Color`
@@ -616,7 +616,7 @@ public class CharacterManager : MonoBehaviour {
 ```
 
 56. With the `Character Manager` component now added, you will see various fields in the `Inspector` panel
-57. Assign all the Necessary Objects to the script and it should look like this in the end
+57. Assign all the necessary objects to the script and it should look like this in the end
 
 ![CharacterManager](https://github.com/Digital-Media/sco_2023/assets/45767457/da1ed6ea-4fef-4d44-b0fd-5d86f60550fb)
 
