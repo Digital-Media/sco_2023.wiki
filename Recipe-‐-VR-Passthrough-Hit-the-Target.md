@@ -29,7 +29,7 @@ Restart the app and enable the option “Runtime-Features for Developers”, aft
 
 Check  if the “Developer Mode” and  “USB Debugging” of the headset is enabled. This is a necessity to play in unity editor.
 
-# Unity:
+# Unity Setup:
 This project is using unity version 2022.3.16f1
 
 ## Downloads from Unity Asset Store
@@ -69,7 +69,7 @@ Add “Meta XR Interaction SDK” and “Meta XR Interaction SDK OVR Integration
 ![05 unitypacketmanager2](https://github.com/Digital-Media/sco_2023/assets/156300473/baf29ee1-269f-447f-b414-c24dbdf28760)
 
 
-Unity Project Settings
+## Unity Project Settings
 
 Edit > Project Settings > XR Plugin Management
 Click on “Install XR Plugin Management” to install
@@ -132,8 +132,8 @@ Afterwards Disable “OVR Mesh”, “OVR Mesh Renderer”, and “Skinned Mesh 
 Don’t forget to change the hand type to display the right hand.
 
 
-:
-Unity The Game
+
+# Unity The Game
 
 For this project i chose a simple “Hit the target with a ball” game.
 For grabbing a ball the gesture pinch was used, release the pinch and the ball will be thrown.
@@ -149,19 +149,19 @@ A table (cubes) to contain the balls, the targets (cubes) and the balls (sphere)
 Add in total six materials, two for the table and the targets and one for the ball.
 The target will change color if you hit them.
 
-Scripts:
+## Scripts:
 
 For this project it was decided to create three scripts:
 
-Ball Logic script
+* Ball Logic script
 Is mainly to deactivate gravity when grabbed, add force to throw and destroy the object after a certain distance.
 
 
-Target script 
+* Target script 
 For changing the color when hit,  activating and deactivating the collision for a brief time after a hit using a Coroutine and change the color back when the target is available again.
 
 
-Game Manager
+* Game Manager
 
 Responsoble for respawning the balls, drawing the LineRenderer to help aim and the general interaction between the player and the ball.
 
@@ -169,5 +169,5 @@ Responsoble for respawning the balls, drawing the LineRenderer to help aim and t
 Place the GameManager script in your scene, add BallLogic to the throwables and the Target script belongs on the targets.
 
 
-Now the simple game is complete and you can try to hot your targets.
+Now the simple game is complete and you can try to hit your targets.
 
