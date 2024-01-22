@@ -1,6 +1,6 @@
 # Before you start:
 
-## Download software and account
+Download Oculus software and create / login to your account
 
 [https://www.meta.com/at/en/quest/setup/](https://www.meta.com/at/en/quest/setup/)
 
