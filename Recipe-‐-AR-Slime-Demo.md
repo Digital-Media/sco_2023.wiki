@@ -39,11 +39,190 @@ https://lightship.dev/docs/ardk/setup/
 ![CreateProject](https://github.com/Digital-Media/sco_2023/assets/45767457/18cf0be6-9e30-4aac-9938-967a52656781)
 2. In your Unity project, open the `Package Manager` by selecting `Window > Package Manager`
 
+## Prettify
+1. Add the `Kawaii Slimes` asset pack to the project
+2. Create folder `Plugins`
+3. Move the folder `Kawaii Slimes` into `Plugins`
+4. Copy Prefabs from `Kawaii Slimes Plugin`
+    * Navigate to the `Plugins/Kawaii Slimes/Prefabs` folder in the Project panel.
+    * Select all prefab files within the `Plugins/Kawaii Slimes/Prefabs` folder
+    * Right-click on the selected prefabs and choose Copy
+    * Navigate to the `Prefabs` folder in the Project panel and Paste the Prefabs here
+5. Add `Animators` to Each `Slime Prefab`
+    * In the `Prefabs` folder, select all the Kawaii Slime prefabs
+    * In the `Inspector` panel, click on the `Add Component` button
+    * Search for `Animator` and select it to add an Animator component to the prefabs
+    * Now set the `Controller` to `Slime` and the `Avatar` to `Slime_AnimAvatar`
+
+![PrefabSelection](https://github.com/Digital-Media/sco_2023/assets/45767457/2400975c-0c2a-4c7c-98bd-88ba49ef4bdc)
+
+6. In the `Hierarchy` panel, select the `Canvas` game object
+    * Right-click on `Canvas` and navigate to `UI > Raw Image` to create a new Raw Image under the Canvas
+    * With the `Raw Image` selected, go to the `Inspector` panel
+    * Rename the `Raw Image` to `UI Menu Open Button`
+    * In the `Rect Transform` component, click on the `Anchor Preset` button and select the `top-right` anchor preset to set the Raw Image's anchor to the top right corner
+    * Position the `Raw Image` in the `Top Right Corner`
+    * With the `Raw Image` still selected in the `Hierarchy` panel, click on the `Add Component` button in the `Inspector` panel
+    * Search for `Button` and select it to add a `Button component` to the `Raw Image`
+    * If you have a `Icon` that you want to use for the Button you can set it as the `Texture` in the Raw Image
+
+![UIMenuOpenButton](https://github.com/Digital-Media/sco_2023/assets/45767457/50ea297b-926d-44ba-965b-087df4b9aedc)
+
+7. In the `Hierarchy` panel, right-click on the Canvas game object and navigate to `UI > Image` to create a new image
+    * Rename the newly created image to UI Menu Container
+8. Right-click on the UI Menu Container image in the `Hierarchy` and go to `UI > Image` to add another image as a child
+9. Rename this child image to Menu Background
+10. Adjust the alpha value of the `UI Menu Container` to 130 for semi-transparency and set the color to `black`
+11. Select the `Menu Background` in the `Hierarchy` and in the `Inspector` panel, set the color to a `dark gray`
+12. Set Anchor for `UI Menu Container` and `Menu Background` to `Stretch`
+13. For the `UI Menu Container` set `Left`, `Right`, `Top`, and `Bottom` fields all to `0` under the Rect Transform component
+
+![UIMenuContainer](https://github.com/Digital-Media/sco_2023/assets/45767457/0c1cc5d2-b3be-4fbe-89da-e8b52f89bd4c)
+
+14. For the `Menu Background` set `Left`, `Right`, `Top`, and `Bottom` fields all to `100` under the Rect Transform component
+
+![MenuBackground](https://github.com/Digital-Media/sco_2023/assets/45767457/c59a5e34-d3b1-4cee-a74f-c8064f475eab)
+
+15. Select the `Menu Background` in the `Hierarchy panel`
+16. Right-click on it and navigate to `UI > Text - TextMeshPro` to create a new Text Mesh Pro text object (move the created TextMesh Pro Folder to the Plugins Folder)
+17. Rename this new object to `Menu Title`
+18. Right-click on the `Menu Background` again and go to `UI > Dropdown - TextMeshPro`
+19. Rename this new object to `Menu Dropdown`
+20. Right-click on the `Menu Background` and select `UI > Raw Image`
+21. Rename this new `Raw Image` to `Slime Preview`
+22. Right-click on the `Menu Background` and choose `UI > Button`
+23. Rename the new button to `Continue Button`
+24. Customize these `UI elements` to how you want them to look
+
+![Menu1](https://github.com/Digital-Media/sco_2023/assets/45767457/7d033012-6ac9-4d7d-9fb6-52e90a917abf)
+
+25. Select the `Continue Button` in the `Hierarchy panel`
+26. In the `Inspector panel`, scroll down to the Button component where you'll find the `OnClick()` event section
+27. Click the `+` button to add a new event
+28. Drag the `UI Menu Container` from the `Hierarchy panel` and drop it into the object field of the newly created event
+29. In the function dropdown (No Function selected by default), navigate to `GameObject > SetActive`
+30. Leave the checkbox next to the function set to `false`
+
+![ButtonEvent](https://github.com/Digital-Media/sco_2023/assets/45767457/e25992e9-a7a9-4769-818a-1a4ff9745ec0)
+
+31. Select the `UI Menu Open Button` in the Hierarchy panel and do the same as you did for the Continue Button but set the checkbox to true
+32. In the Unity Project panel, right-click in the Assets directory - select `Create > Folder` and name this new folder `Textures`
+33. Navigate into the `Textures` folder you just created
+34. Right-click within the folder, select `Create > Render Texture`
+35. A new render texture will be created in the `Textures` folder rename it to `Slime Preview Texture`
+36. Assign this `Texture` to the `Slime Preview Image` in the `Menu Background`
+37. Select the `UI Menu Container` in the Hierarchy panel
+38. Right-click on it and choose `Create Empty` to create a new empty GameObject
+39. With the new empty GameObject selected, in the `Inspector panel`, right-click on the `Rect Transform` component and select `Remove Component` to remove it
+40. Rename this GameObject to `Preview Slime Box`
+41. With `Preview Slime Box` selected, right-click on it and choose `3D Object > Cube` to create a new cube
+42. Rename this cube to `Wall` and adjust its position and scale to serve as a wall
+43. Create another cube following the same steps and rename it to `Floor`
+44. Right-click on `Preview Slime Box` and choose `Camera` to add a new camera to this GameObject
+45. Rename the camera as needed
+46. Assign the `Render Texture` (created previously in the Textures folder) to the `Target Texture` field of the camera
+47. Also remove the `Audio Listener` from the created Camera
+48. The Camera should look at the 0,0,0 local position so that when a new object is created within the Preview Slime Box it is in the center of the Render Texture
+49. In the `Project panel` open the `Materials` folder, right-click and navigate to `Create > Material` to create a new material
+50. Rename the newly created material to a descriptive name, such as `Slime Preview Background`
+51. Select the new material to view its properties in the `Inspector panel` in the Shader dropdown menu, select `Unlit > Color`
+52. Set the color of the material to match the background color of your menu
+
+![PreviewBox](https://github.com/Digital-Media/sco_2023/assets/45767457/4d49898f-59b1-4c91-9fb0-0735a50c19ce)
+
+53. In the `Hierarchy panel`, locate and select the `-Managers-` GameObject
+54. In the `Inspector panel`, click on the `Add Component` button
+55. In the search bar that appears, type `CharacterManager` and create a new Script to add it to the `-Managers-` GameObject
+
+```csharp
+// CharacterManager.cs
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public class CharacterManager : MonoBehaviour {
+    public TMP_Dropdown characterSelectDropdown;
+
+    public GameObject slimePreviewBox;
+    public GameObject navMeshAgentParent;
+    
+    public List<GameObject> characterPrefabs = new();
+
+    private GameObject agentMesh;
+    private GameObject previewSlimeMesh;
+
+    private void Start() {
+        SetDropdownOptions();
+
+        // Add listener for the Dropdown value changes
+        characterSelectDropdown.onValueChanged.AddListener(delegate { DropdownValueChanged(); });
+
+        // Set Current selection
+        DropdownValueChanged();
+    }
+
+    private void DropdownValueChanged() {
+        // Get the current index
+        int index = characterSelectDropdown.value;
+
+        // Destroy old Objects
+        if (agentMesh)
+            Destroy(agentMesh);
+
+        if (previewSlimeMesh)
+            Destroy(previewSlimeMesh);
+
+        // Instantiate new Objects
+        previewSlimeMesh = Instantiate(characterPrefabs[index], slimePreviewBox.transform);
+        agentMesh = Instantiate(characterPrefabs[index], navMeshAgentParent.transform);
+
+        // Set Position and disable shadows
+        previewSlimeMesh.transform.localPosition = Vector3.zero;
+        previewSlimeMesh.GetComponentInChildren<SkinnedMeshRenderer>().receiveShadows = false;
+
+        // Set Position and scale
+        agentMesh.transform.localPosition = Vector3.zero;
+        agentMesh.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
+    }
+
+
+    private void SetDropdownOptions() {
+        // Clear current options
+        characterSelectDropdown.ClearOptions();
+
+        // Check if the list is not empty
+        if (characterPrefabs != null && characterPrefabs.Count > 0) {
+            // Create a list to hold the names
+            List<string> options = new List<string>();
+
+            // Loop through the GameObjects and add their names to the list
+            foreach (GameObject gameObject in characterPrefabs) {
+                options.Add(gameObject.name.Replace('_', ' '));
+            }
+
+            // Add the list of names as options
+            characterSelectDropdown.AddOptions(options);
+        }
+    }
+}
+```
+
+56. With the `Character Manager` component now added, you will see various fields in the `Inspector panel`
+57. Assign all the Necessary Objects to the script and it should look like this in the end
+
+![CharacterManager](https://github.com/Digital-Media/sco_2023/assets/45767457/da1ed6ea-4fef-4d44-b0fd-5d86f60550fb)
+
+58. Save the scene by pressing `Ctrl + S` on your keyboard
+
+![Menu2](https://github.com/Digital-Media/sco_2023/assets/45767457/0e5bc078-8f90-4d26-9894-133fc4c3101c)
+
+## Deployment
+
+1. Click `Build` and set a build folder
+2. Deploy the apk file to your Android device
 
 
 ![Assets1](https://github.com/Digital-Media/sco_2023/assets/45767457/a5024452-11d1-4f74-bdd2-cbd1d8402162)
-![ButtonEvent](https://github.com/Digital-Media/sco_2023/assets/45767457/e25992e9-a7a9-4769-818a-1a4ff9745ec0)
-![CharacterManager](https://github.com/Digital-Media/sco_2023/assets/45767457/da1ed6ea-4fef-4d44-b0fd-5d86f60550fb)
 ![DemoAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/9ec53130-6247-45a8-93cf-b55c114e56c2)
 ![Floor](https://github.com/Digital-Media/sco_2023/assets/45767457/ab77f92d-4e27-4e4c-b9df-a6bee5f4beda)
 ![Hierarchy1](https://github.com/Digital-Media/sco_2023/assets/45767457/a48cf0a2-df89-4d2b-9d08-2663446fb74a)
@@ -52,17 +231,13 @@ https://lightship.dev/docs/ardk/setup/
 ![InvisibleMeshPrefab](https://github.com/Digital-Media/sco_2023/assets/45767457/36ca5e60-d34d-4789-b896-5b739b3036e0)
 ![LightshipNavMeshManager](https://github.com/Digital-Media/sco_2023/assets/45767457/83a1937f-8133-46ac-b23b-14c07db70c4a)
 ![Managers](https://github.com/Digital-Media/sco_2023/assets/45767457/94e31eb4-764a-47cb-b1ad-efb71d344899)
-![Menu1](https://github.com/Digital-Media/sco_2023/assets/45767457/7d033012-6ac9-4d7d-9fb6-52e90a917abf)
-![Menu2](https://github.com/Digital-Media/sco_2023/assets/45767457/0e5bc078-8f90-4d26-9894-133fc4c3101c)
-![MenuBackground](https://github.com/Digital-Media/sco_2023/assets/45767457/c59a5e34-d3b1-4cee-a74f-c8064f475eab)
 ![Mesh](https://github.com/Digital-Media/sco_2023/assets/45767457/fe5d3994-4d4d-474b-92cc-f656cfb52ea3)
 ![Meshing](https://github.com/Digital-Media/sco_2023/assets/45767457/e8571e3b-b4e0-4b06-97bc-2d99c00969e0)
 ![NavMeshAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/2c61dbe0-5843-42af-8adf-bb6e403ee4f8)
 ![Nose](https://github.com/Digital-Media/sco_2023/assets/45767457/16bdf2b3-3a2d-4092-929e-c10c4de9ba9b)
 ![PackageManager](https://github.com/Digital-Media/sco_2023/assets/45767457/79e5754d-7a73-40f4-8e05-6c4c2b54c3f2)
-![PrefabSelection](https://github.com/Digital-Media/sco_2023/assets/45767457/2400975c-0c2a-4c7c-98bd-88ba49ef4bdc)
-![PreviewBox](https://github.com/Digital-Media/sco_2023/assets/45767457/4d49898f-59b1-4c91-9fb0-0735a50c19ce)
 ![ProjectModules](https://github.com/Digital-Media/sco_2023/assets/45767457/4fbd825d-24d5-4e08-a9dc-43f6a4c3aa2f)
 ![Scene](https://github.com/Digital-Media/sco_2023/assets/45767457/70180a42-b1c6-48b3-8efc-a9f58c699768)
-![UIMenuContainer](https://github.com/Digital-Media/sco_2023/assets/45767457/0c1cc5d2-b3be-4fbe-89da-e8b52f89bd4c)
-![UIMenuOpenButton](https://github.com/Digital-Media/sco_2023/assets/45767457/50ea297b-926d-44ba-965b-087df4b9aedc)
+
+
+![Hierarchy4](https://github.com/Digital-Media/sco_2023/assets/45767457/a1823cba-d35f-4116-a7ca-f8faae3024ae)
