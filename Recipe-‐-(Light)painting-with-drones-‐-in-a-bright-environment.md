@@ -101,7 +101,7 @@ tello.land() # Automatic landing
 If you run the code, the drone should take off, move to the left, afterward move up, and then rotate 90 degrees clockwise.
 In case it does not work, make sure the drone is still turned on and your laptop is connected. Furthermore, ensure that there is enough lighting and that the floor is not plain white or black or a tiled pattern, as this can also lead to problems with the Vision Positioning System.
 
-## 3. Mount the lights onto the drone
+## (3. Mount the lights onto the drone)
 For me, it looked something like this. I tried to have the two lights in the front facing towards the camera I would use to capture the image. The two lights in the back were facing the floor, trying to have a bit more lighting on the floor for the Vision Positioning System. For the two lights in the back, it is important to ensure, that they do not cover parts of the Vision Positioning System.
 
 
