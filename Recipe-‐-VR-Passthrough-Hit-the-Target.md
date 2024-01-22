@@ -81,41 +81,40 @@ Also add the headset you are using
 ![07 unityprojectsettings2](https://github.com/Digital-Media/sco_2023/assets/156300473/7815356c-b4b0-4e02-8f4d-8170a09f1454)
 
 ## Unity Build Settings:
-File > Build Settings switch Build Platform to Android and enable “Development Build”
-Check your headset if “Development Mode” is enabled select the device from the “Run Device” dropdown menu.
+* File > Build Settings switch Build Platform to Android and enable “Development Build”
+* Check your headset if “Development Mode” is enabled select the device from the “Run Device” dropdown menu.
 
 ![08 unitybuildsettings](https://github.com/Digital-Media/sco_2023/assets/156300473/b023a502-094b-48fc-a321-e0fd6d5b14cc)
 
 ## Unity Game Scene & Camera Settings
 
-In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser.
-
-The camera rig can be found in “ALL” assets in the prefabs folder.
-
-Place the rig into the scene and reset the position to 0/0/0.
+* In your scene, delete the camera and Global Volume and add “OVR Camera Rig” in the project browser.
+* The camera rig can be found in “ALL” assets in the prefabs folder.
+* Place the rig into the scene and reset the position to 0/0/0.
 
 ![09 ovrrig](https://github.com/Digital-Media/sco_2023/assets/156300473/cd89a48f-8bb0-42f3-9ad9-6600bc50be1c)
 
 In the  “OVR Manager” there are a few settings which need to be changed.
-Check the “Target Device” enable your headset
-Set “Tracking Origin Type” to Floor Level
+* Check the “Target Device” enable your headset
+* Set “Tracking Origin Type” to Floor Level
 
 ![10 ovrmanager1](https://github.com/Digital-Media/sco_2023/assets/156300473/1a6245c1-4265-4201-8e5e-014414074190)
 
 The General tab includes Quest features.
-Search for Hand Tracking change it to “Controllers And Hands”
-Next is the "Passthrough Support”, switch to “Required” or “Supported”
-“Hand Tracking Frequency” is set to “Low” by default, change it if you encounter lags or other problems.
-Also “Enable Passthrough” at “Insight Passthrough”
+* Search for Hand Tracking change it to “Controllers And Hands”
+* Next is the "Passthrough Support”, switch to “Required” or “Supported”
+* “Hand Tracking Frequency” is set to “Low” by default, change it if you encounter lags or other problems.
+* Also “Enable Passthrough” at “Insight Passthrough”
 
 ![11 questfeatures](https://github.com/Digital-Media/sco_2023/assets/156300473/9f19a5f4-97b5-4e34-9418-150f87c5b6fd)
 
-Get the “OVRPassthroughLayer” script found in the project browser and add it onto the  “OVR Camera Rig”
-In the Inspector,  switch the Placement to “Underlay”
+* Get the “OVRPassthroughLayer” script, found in the project browser and add it onto the  “OVR Camera Rig”
+* In the Inspector,  switch the Placement to “Underlay”
 
 ![12 ovrpassthroughlayer](https://github.com/Digital-Media/sco_2023/assets/156300473/961ad51a-b6fb-48c8-addd-2be8a2d6599a)
 
-Select  “OVRCameraRig” > “TrackingSpace” > “CenterEyeAnchor”> “Environment”, change the “Background Type” to “Solid Color” and then for the “Background” use full transparency (0/0/0/0) in the inspector.
+* Select  “OVRCameraRig” > “TrackingSpace” > “CenterEyeAnchor”> “Environment”, change the “Background Type” to “Solid Color” 
+* Set “Background” to full transparency (0/0/0/0) in the inspector.
 
 ![13 centereyeanchor](https://github.com/Digital-Media/sco_2023/assets/156300473/c3881080-251f-4551-8c88-ad31ece48cec)
 
