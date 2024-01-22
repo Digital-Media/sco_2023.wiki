@@ -29,9 +29,9 @@ Restart the app and enable the option “Runtime-Features for Developers”, aft
 Check  if the “Developer Mode” and  “USB Debugging” of the headset is enabled. This is a necessity to play in unity editor.
 
 # Unity:
-For this project unity version 2022.3.16f1 was used.
+This project is using unity version 2022.3.16f1
 
-Downloads from Unity Asset Store
+## Downloads from Unity Asset Store
 
 Meta XR Core SDK: 
 
@@ -47,11 +47,11 @@ Meta XR Interaction SDK OVR Integration:
 [https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014](https://assetstore.unity.com/packages/tools/integration/meta-xr-interaction-sdk-ovr-integration-265014)
 
 
-Unity Project Setup:
+## Unity Project Setup:
 Create a new project in unity hub
 Select the  “3D (URP) Core” template, name it and create the project.
 
-Unity Packages
+## Unity Packages
 In the editor open “Window > Package Manager” to import the previously downloaded Plugins in the tab “My Assets”
 
 Add and install “Meta XR Core SDK” and restart unity
