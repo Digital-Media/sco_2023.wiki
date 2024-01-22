@@ -956,9 +956,9 @@ public class CharacterManager : MonoBehaviour {
 ![Menu2](https://github.com/Digital-Media/sco_2023/assets/45767457/0e5bc078-8f90-4d26-9894-133fc4c3101c)
 
 ## Deployment
-
-1. Click `Build` and select a build folder
-2. Deploy the apk file to your Android device
+1. Open the `Build Settings` window by selecting `File > Build Settings`
+2. Click `Build` and select a `destination folder` for the apk file
+3. Install the apk file to your Android device
 
 ## Final Results
 Now you have a project which will automatically detect surfaces and create navigation meshes on them which can be used by any type of `NavMesh Agent`.
@@ -972,3 +972,11 @@ You can download the build demo on [itch.io](https://danielk0703.itch.io/ar-slim
 ![Character Selection View](https://github.com/Digital-Media/sco_2023/assets/3042690/db5f5250-9286-40a3-93e0-d0b499451c52)
 
 ![Game View with changed Character](https://github.com/Digital-Media/sco_2023/assets/3042690/5c0cad15-c191-4b62-95fa-df9d118ebb82)
+
+## Next Steps
+* In addition to the core mechanics you could add the possibility of throwing objects like food to the position where the slime should go and let the slime “consume” the object
+* Introduce a hunger level and adjust the color of the slime depending on it
+* Change the color of the tile where the slime is currently positioned
+* Make use of the different animations already provided with the slime
+* Add post processing to the scene to make it more pretty
+* Add particle effects to the slime to make it more pretty
