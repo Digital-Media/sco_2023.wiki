@@ -1,9 +1,11 @@
 # AR Slime Demo (Android)
 
 ## Project Description
+
 TODO
 
 ## Prerequisites
+
 **Accounts**
 * Free Niantic Lightship Developer Account - [Sign up here](https://lightship.dev/signin/create-account)
 
@@ -13,6 +15,8 @@ TODO
 * Android Build Support
   * OpenJDK
   * Android SDK & NDK Tools
+
+![ProjectModules](https://github.com/Digital-Media/sco_2023/assets/45767457/4fbd825d-24d5-4e08-a9dc-43f6a4c3aa2f)
 
 **Asset Packs**
 * Niantic Lightship (ARDK3.1) - https://lightship.dev/
@@ -33,11 +37,154 @@ TODO
 4. Copy and save the `API Key` for later use temporarily in a text editor of your choice
 
 ## AR Basic Setup
-https://lightship.dev/docs/ardk/setup/
+
+If anything changes in the future you might want to consider following the official [Niantic Lightship Documentation](https://lightship.dev/docs/ardk/setup/).
 
 1. Create a new Unity `2022.3.15f1` project with the `3D (Core)` template selected and name it `AR Slime Demo`, uncheck `Unity Cloud` and click on the `Create Project` button
+
 ![CreateProject](https://github.com/Digital-Media/sco_2023/assets/45767457/18cf0be6-9e30-4aac-9938-967a52656781)
+
 2. In your Unity project, open the `Package Manager` by selecting `Window > Package Manager`
+   * From the plus menu on the left hand side in the Package Manager, select `Add package from git URL...`
+   * Enter the git URL https://github.com/niantic-lightship/ardk-upm.git
+   * Click `Yes` to activate the new `Input System Package` for AR Foundation 5.0 (if prompted)
+
+![PackageManager](https://github.com/Digital-Media/sco_2023/assets/45767457/79e5754d-7a73-40f4-8e05-6c4c2b54c3f2)
+
+3. Close the package manager 
+4. In the top menu of Unity, select `Lightship > XR Plug-in Management` to navigate to the `XR Plug-in Management` menu 
+5. In the `XR Plug-in Management` menu, select the platform `Android`, then check the checkbox labelled `Niantic Lightship SDK+ Google ARCore`
+    * _Please note that in Unity version `2022.3.10f1` or above, you might see a benign error in the console at this point_
+6. Close `Project Settings`
+7. Open the `Lightship` settings by selecting `Lightship > Settings`
+8. In the `Project Settings` window which just opened, paste your previously saved `API Key` into the `API Key` field under `Credentials`
+9. Close `Project Settings`
+10. Open the `Build Settings` window by selecting `File > Build Settings`
+11. Select Android, then click `Switch Platform`
+12. After the progress bar finishes, click `Player Settings`
+13. Player Settings for Android
+    * `Other Settings > Rendering` - Uncheck Auto `Graphics API`
+    * `Other Settings > Rendering` - Remove `Vulkan` from the Graphics API list
+    * `Other Settings > Minimum API Level` - Set the Minimum API Level to `Android 7.0 'Nougat' (API Level 24)`
+    * `Other Settings > Scripting Backend` - Select `IL2CPP` from the drop-down, then enable both `ARMv7` and `ARM64`
+14. Close `Project Settings`
+
+### AR Project Setup
+
+1. Rename the scene `SampleScene` to `MainScene`
+2. Open the `MainScene`
+3. Delete the `Main Camera` game object from the `Hierarchy` panel 
+4. Right click in the `Hierarchy` panel and select `XR > AR Session`
+    * Set the position to `0, 0, 0`
+5. Right click in the Hierarchy panel and select `XR > XR Origin (Mobile AR)`
+    * Set the position to `0, 0, 0`
+6. Save the scene by pressing `Ctrl + S` on your keyboard
+
+![Hierarchy1](https://github.com/Digital-Media/sco_2023/assets/45767457/a48cf0a2-df89-4d2b-9d08-2663446fb74a)
+
+7. Navigate to `File > Build Settings`
+8. Press `Add Open Scenes` button to add the current scene to the build settings
+9. Close `Build Settings`
+
+### AR NavMesh Setup
+
+1. Create folder `Shaders`
+    * Add shader `InvisibleMeshWithShadows`
+    * Add shader `Silhouette`
+2. Create folder `Materials`
+    * Add material `InvisibleMeshWithShadowsMat`
+    * Add material `Silhouette`
+3. Create an empty game object with the name `InvisibleMeshPrefab` and set the position to `0, 0, 0`
+    * Add the component `Mesh Filter`
+    * Add the component `Mesh Renderer`
+      * Under Materials set `InvisibleMeshWithShadowsMat`
+      * Under Lighting set `Cast Shadows` to `Off`
+   * Add the component `Mesh Collider`
+
+![InvisibleMeshPrefab](https://github.com/Digital-Media/sco_2023/assets/45767457/36ca5e60-d34d-4789-b896-5b739b3036e0)
+
+4. Create folder `Prefabs`
+5. Create a prefab from `InvisibleMeshPrefab` and add it into the `Prefabs` folder
+6. Remove the original object from the scene
+7. Create an empty game object under the `Camera Offset` object with the name `Meshing`
+
+![Hierarchy4](https://github.com/Digital-Media/sco_2023/assets/45767457/a1823cba-d35f-4116-a7ca-f8faae3024ae)
+
+8. Add the component `ARMeshManager`
+    * Assign the previously created `InvisibleMeshPrefab` into `Mesh Prefab`
+
+![Meshing](https://github.com/Digital-Media/sco_2023/assets/45767457/e8571e3b-b4e0-4b06-97bc-2d99c00969e0)
+
+9. Create an empty game object with the name `LightshipNavMeshManager` and set the position to `0, 0, 0`
+    * Add the component `Lightship Nav Mesh Manager`
+      * Assign the `Main Camera` to `Camera`
+      * Set the `Layer Mask` to `Default`
+    * Add the component `Lightship Nav Mesh Renderer` which is used for visualising the navigation mesh (For development purposes only)
+      * Assign the `LightshipNavMeshManager` to `Lightship Nav Mesh Manager`
+      * Assign the Material `Silhouette` to `Material`
+10. Save the scene by pressing `Ctrl + S` on your keyboard
+
+![LightshipNavMeshManager](https://github.com/Digital-Media/sco_2023/assets/45767457/83a1937f-8133-46ac-b23b-14c07db70c4a)
+
+![Hierarchy2](https://github.com/Digital-Media/sco_2023/assets/45767457/2929a2dd-b346-4f22-929f-c177ea62905a)
+
+### AR NavMesh Agent Setup
+1. Create a new folder called `Scripts`
+
+![Assets1](https://github.com/Digital-Media/sco_2023/assets/45767457/a5024452-11d1-4f74-bdd2-cbd1d8402162)
+
+2. Create a new Script `NavMeshAgentNavigator` in `Scripts` folder
+    * Add the following content to the newly created script (TODO)
+3. Create a new Script `InputManager` in `Scripts` folder
+    * Add the following content to the newly created script (TODO)
+4. Create an empty game object with the name `NavMeshAgent` and set the position to `0, 0, 2`
+    * Add the component `NavMeshAgentNavigator`
+      * Assign the `LightshipNavMeshManager` to `Lightship Nav Mesh Manager`
+
+![NavMeshAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/2c61dbe0-5843-42af-8adf-bb6e403ee4f8)
+
+5. Create a `Cube` as a child of `NavMeshAgent` with the name `Mesh` and set the `scale` to `0.1, 0.1, 0.1`
+    * Remove the `Box Collider` component
+
+![Mesh](https://github.com/Digital-Media/sco_2023/assets/45767457/fe5d3994-4d4d-474b-92cc-f656cfb52ea3)
+
+6. Create a new material with the name `Nose` in `Materials` folder
+    * Change to color to `#FF4949`
+7. Create a `Cube` as a child of `Mesh` with the name `Nose`, set the `position` to `0, 0, 0.5` and the `scale` to `0.2, 0.2, 0.3`
+    * Remove the `Box Collider` component
+    * Assign the `Nose` material
+
+![Nose](https://github.com/Digital-Media/sco_2023/assets/45767457/16bdf2b3-3a2d-4092-929e-c10c4de9ba9b)
+
+![DemoAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/9ec53130-6247-45a8-93cf-b55c114e56c2)
+
+8. Create an empty game object with the name `- Managers -` and set the `position` to `0, 0, 0`
+    * Add the component `Input Manager`
+      * Assign the `NavMeshAgent` to `NavMeshAgentNavigator`
+
+![Managers](https://github.com/Digital-Media/sco_2023/assets/45767457/94e31eb4-764a-47cb-b1ad-efb71d344899)
+
+9. Create a `Cube` with the name `Floor`, set the `position` to `0, -1, 1.5` and the `scale` to `5, 0.1, 5`
+
+![Floor](https://github.com/Digital-Media/sco_2023/assets/45767457/ab77f92d-4e27-4e4c-b9df-a6bee5f4beda)
+
+10. In the `Hierarchy` right click and click on `UI > Canvas` to create an new UI Canvas and the EventSystem
+11. Rearrange the game objects in the `Hierarchy` for a better overview
+
+![Hierarchy3](https://github.com/Digital-Media/sco_2023/assets/45767457/93d11380-d4bd-4c19-b48e-455dbb74dae1)
+
+12. Change the `XR Origin` `rotation` to `14.5, 0, 0` to be able to see the floor easier 
+13. Press `Play` in Unity and check out the demo
+    * _The NavMeshAgent should automatically place themself on the NavMesh and if you click on a random point on the screen / the NavMesh the NavMeshAgent should automatically move to the nearest possible point_
+14. Save the scene by pressing `Ctrl + S` on your keyboard 
+15. You might see some z-fighting if you want to fix this, just change the `Size` of the `Box Collider` of the `Floor` to `1, 1.01, 1`
+
+![Scene](https://github.com/Digital-Media/sco_2023/assets/45767457/70180a42-b1c6-48b3-8efc-a9f58c699768)
+
+16. Save the scene by pressing `Ctrl + S` on your keyboard 
+17. You can now deploy it to your smartphone (Android) and try it out
+    * _Be sure to disable or remove the `Floor` game object before deployment otherwise it might cover the screen_
+18. You are now good to go and continue on your own or if you want to have a different character as well as UI interactions continue with the next section
 
 ## Prettify
 1. Add the `Kawaii Slimes` asset pack to the project
@@ -220,24 +367,3 @@ public class CharacterManager : MonoBehaviour {
 
 1. Click `Build` and set a build folder
 2. Deploy the apk file to your Android device
-
-
-![Assets1](https://github.com/Digital-Media/sco_2023/assets/45767457/a5024452-11d1-4f74-bdd2-cbd1d8402162)
-![DemoAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/9ec53130-6247-45a8-93cf-b55c114e56c2)
-![Floor](https://github.com/Digital-Media/sco_2023/assets/45767457/ab77f92d-4e27-4e4c-b9df-a6bee5f4beda)
-![Hierarchy1](https://github.com/Digital-Media/sco_2023/assets/45767457/a48cf0a2-df89-4d2b-9d08-2663446fb74a)
-![Hierarchy2](https://github.com/Digital-Media/sco_2023/assets/45767457/2929a2dd-b346-4f22-929f-c177ea62905a)
-![Hierarchy3](https://github.com/Digital-Media/sco_2023/assets/45767457/93d11380-d4bd-4c19-b48e-455dbb74dae1)
-![InvisibleMeshPrefab](https://github.com/Digital-Media/sco_2023/assets/45767457/36ca5e60-d34d-4789-b896-5b739b3036e0)
-![LightshipNavMeshManager](https://github.com/Digital-Media/sco_2023/assets/45767457/83a1937f-8133-46ac-b23b-14c07db70c4a)
-![Managers](https://github.com/Digital-Media/sco_2023/assets/45767457/94e31eb4-764a-47cb-b1ad-efb71d344899)
-![Mesh](https://github.com/Digital-Media/sco_2023/assets/45767457/fe5d3994-4d4d-474b-92cc-f656cfb52ea3)
-![Meshing](https://github.com/Digital-Media/sco_2023/assets/45767457/e8571e3b-b4e0-4b06-97bc-2d99c00969e0)
-![NavMeshAgent](https://github.com/Digital-Media/sco_2023/assets/45767457/2c61dbe0-5843-42af-8adf-bb6e403ee4f8)
-![Nose](https://github.com/Digital-Media/sco_2023/assets/45767457/16bdf2b3-3a2d-4092-929e-c10c4de9ba9b)
-![PackageManager](https://github.com/Digital-Media/sco_2023/assets/45767457/79e5754d-7a73-40f4-8e05-6c4c2b54c3f2)
-![ProjectModules](https://github.com/Digital-Media/sco_2023/assets/45767457/4fbd825d-24d5-4e08-a9dc-43f6a4c3aa2f)
-![Scene](https://github.com/Digital-Media/sco_2023/assets/45767457/70180a42-b1c6-48b3-8efc-a9f58c699768)
-
-
-![Hierarchy4](https://github.com/Digital-Media/sco_2023/assets/45767457/a1823cba-d35f-4116-a7ca-f8faae3024ae)
