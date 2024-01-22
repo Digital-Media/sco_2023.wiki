@@ -1,6 +1,4 @@
-# AR Slime Demo (Android)
-
-## Project Description
+# Project Description
 
 A simple demo project which utilizes `Niantic Lightship SDK` for `automatic surface detection` and `navigation mesh` creation.
 
@@ -15,7 +13,7 @@ Touch with your finger on your smartphone on a square to send the agent (Slime) 
 * Navigate a friendly slime
 * Change the skin of you slime via the settings menu
 
-## Prerequisites
+# Prerequisites
 
 **Accounts**
 * Free Niantic Lightship Developer Account - [Sign up here](https://lightship.dev/signin/create-account)
@@ -38,16 +36,16 @@ Touch with your finger on your smartphone on a square to send the agent (Slime) 
 * Rider 2023.x.x (or any newer version)
   * _Please note that you may use any other IDE you are comfortable with_
 
-## Installation Guides
+# Installation Guides
 
-### Niantic Lightship Account Setup
+## Niantic Lightship Account Setup
 
 1. Sign in into your `Niantic Lightship Account` and create a `New Project`
 2. Click on `Projects` and create a `New Project`
 3. Change the project title from `Untitled` to `AR Slime Demo`
 4. Copy and save the `API Key` for later use temporarily in a text editor of your choice
 
-### AR Basic Setup
+## AR Basic Setup
 
 If anything changes in the future you might want to consider following the official [Niantic Lightship Documentation](https://lightship.dev/docs/ardk/setup/).
 
@@ -80,7 +78,7 @@ If anything changes in the future you might want to consider following the offic
     * `Other Settings > Scripting Backend` - Select `IL2CPP` from the drop-down, then enable both `ARMv7` and `ARM64`
 14. Close `Project Settings`
 
-### AR Project Setup
+## AR Project Setup
 
 1. Rename the scene `SampleScene` to `MainScene`
 2. Open the `MainScene`
@@ -97,7 +95,7 @@ If anything changes in the future you might want to consider following the offic
 8. Press `Add Open Scenes` button to add the current scene to the build settings
 9. Close `Build Settings`
 
-### AR NavMesh Setup
+## AR NavMesh Setup
 [ShadersAndMaterials Export](https://drive.google.com/file/d/1Fo_LCknvi_pWcd5AI_dv8FGJb99DNk6G/view?usp=sharing)
 1. Create folder `Shaders`
 
@@ -253,7 +251,8 @@ Shader "Custom/Silhouette" {
 ```
 
 2. Create folder `Materials`
-    * Add material `InvisibleMeshWithShadowsMat`
+
+Add material `InvisibleMeshWithShadowsMat`
 
 ```csharp
 %YAML 1.1
@@ -339,7 +338,7 @@ Material:
   m_BuildTextureStacks: []
 ```
 
-    * Add material `Silhouette`
+Add material `Silhouette`
 
 ```csharp
 %YAML 1.1
@@ -459,7 +458,7 @@ Material:
 
 ![Hierarchy2](https://github.com/Digital-Media/sco_2023/assets/45767457/2929a2dd-b346-4f22-929f-c177ea62905a)
 
-### AR NavMesh Agent Setup
+## AR NavMesh Agent Setup
 1. Create a new folder called `Scripts`
 
 ![Assets1](https://github.com/Digital-Media/sco_2023/assets/45767457/a5024452-11d1-4f74-bdd2-cbd1d8402162)
@@ -778,7 +777,7 @@ public class InputManager : MonoBehaviour
     * _Be sure to disable or remove the `Floor` game object before deployment otherwise it might cover the screen_
 18. You are now good to go and continue on your own or if you want to have a different character as well as UI interactions continue with the next section
 
-## Prettify
+# Prettify
 1. Add the `Kawaii Slimes` asset pack to the project
 2. Create folder `Plugins`
 3. Move the folder `Kawaii Slimes` into `Plugins`
@@ -955,17 +954,17 @@ public class CharacterManager : MonoBehaviour {
 
 ![Menu2](https://github.com/Digital-Media/sco_2023/assets/45767457/0e5bc078-8f90-4d26-9894-133fc4c3101c)
 
-## Deployment
+# Deployment
 1. Open the `Build Settings` window by selecting `File > Build Settings`
 2. Click `Build` and select a `destination folder` for the apk file
 3. Install the apk file to your Android device
 
-## Final Results
+# Final Results
 Now you have a project which will automatically detect surfaces and create navigation meshes on them which can be used by any type of `NavMesh Agent`.
 
 You can download the build demo on [itch.io](https://danielk0703.itch.io/ar-slime-demo).
 
-### Screenshots
+## Screenshots
 
 ![Default Game View](https://github.com/Digital-Media/sco_2023/assets/3042690/9db889e8-ce43-4519-8862-728dd9055dc9)
 
@@ -973,7 +972,7 @@ You can download the build demo on [itch.io](https://danielk0703.itch.io/ar-slim
 
 ![Game View with changed Character](https://github.com/Digital-Media/sco_2023/assets/3042690/5c0cad15-c191-4b62-95fa-df9d118ebb82)
 
-## Next Steps
+# Next Steps
 * In addition to the core mechanics you could add the possibility of throwing objects like food to the position where the slime should go and let the slime “consume” the object
 * Introduce a hunger level and adjust the color of the slime depending on it
 * Change the color of the tile where the slime is currently positioned
