@@ -34,7 +34,8 @@ You just need a computer, webcam and enough space. However for the tracking to w
 
 Note that depending on your camera you might have to stand back quite a bit for your entire body to fit the frame. This can especially be inconvenient for the fixed webcams in laptops.
 
-<img src="RecipeImages\MediaPipeImages\LaptopSetup.jpeg" width="30%" alt="Webcam Setup with a Laptop">
+<img src="[RecipeImages\MediaPipeImages\LaptopSetup.jpeg](https://github.com/Digital-Media/sco_2023/assets/64471043/9fee0d9e-c3be-4316-9ce4-1d9e76b6f2f7)" width="30%" alt="Webcam Setup with a Laptop">
+
 
 
 ## Software Setup
