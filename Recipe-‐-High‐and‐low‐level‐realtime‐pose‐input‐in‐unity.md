@@ -1,9 +1,9 @@
-This project provides examples for real-time pose input inside a Unity Project.
+This project provides examples of real-time pose input inside a Unity Project.
 We explore two state-of-the-art pose estimation systems from different domains within the same project.
 Our first implementation runs a lightweight real-time pose estimation algorithm that directly takes the users' webcam as an input.
 Our second implementation uses the specialized multi-camera OptiTrack system together with a motion capture suite as the input feed.
 
-We have developed a simple game where the player controls a whimsical creature with their own body. The movement of the creature is entirely physics-based. The Game uses a locked-side view that follows the player, and movement only occurs on a single plane. The goal is to navigate to the end of a level with some simple obstacles by walking, jumping and ducking.
+We have developed a simple game where the player controls a whimsical creature with their own body. The movement of the creature is entirely physics-based. The Game uses a locked-side view that follows the player, and movement only occurs on a single plane. The goal is to navigate to the end of a level with some simple obstacles by walking, jumping, and ducking.
 
 
 The full game with the webcam input can be downloaded [here](https://hagenberg-gamejam.at/2023/turbo-waddle.html)
@@ -264,8 +264,8 @@ To handle those reflections, double-check again that there are no objects in the
 #### Wanding
 If there are no more white dots in the preview, the tracking area is ready to be calibrated.
 To start the calibration press the "Start Wanding" button in the Motive Software.
-<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/683fd0b3-cb23-4c86-b9bc-af5f8abe04bd" width="40%" alt="The Wand View Motive">
 
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/683fd0b3-cb23-4c86-b9bc-af5f8abe04bd" width="20%" alt="The Wand View Motive">
 
 Now grab the "wand" that was delivered with the Optitrack System and start walking around in the trackable area while waving it around. The system will automatically detect the wand and will use it to calibrate the system. The camera preview will show the path of the wand. Make sure to cover as much area as possible. 
 
