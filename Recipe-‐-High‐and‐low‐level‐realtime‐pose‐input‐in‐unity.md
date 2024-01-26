@@ -256,7 +256,7 @@ Before starting the calibration process, make sure that there are no objects in 
 After clearing the tracking area, go to the Motive Software on the Computer and press the "New Calibration" Button.
 This will then open a window with all the camera Previews. If there are white dots on the preview, they could either be trackable Objects that are in the tracking area, or they are reflections of the tracking cameras itself or other unknown sources.
 
-<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/2237af91-1253-4b03-b201-43ca3404426a">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/2237af91-1253-4b03-b201-43ca3404426a" width="60%" alt="White dots to mask.">
 
 To handle those reflections, double-check again that there are no objects in the tracking area that could reflect the IR light. If there are none: for this case the Motive Software has a "Mask" button. This button will instantly try to mask out all the remaining reflections from the preview.
 
@@ -277,17 +277,17 @@ The Motive Software and the LED Rings around the cameras will show the calibrati
 After every camera has reached a calibration level of 100%, go back to the Motive Software and press on the "Start Calculating" Button on the calibration page. This will start the calculation of the calibration data. This process can take a while.
 The Software will then show how good the current calibration currently is for each camera and also the overall score. 
 
-<img src="RecipeImages\OptitrackImages\Score.png" width="40%" alt="The Score View Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/e96c5c7f-514d-4608-becf-9556e0406f43" width="40%" alt="The Score View Motive">
 
 #### Floor Calibration
 After the Calibration process, the ground plane has to be set. This is done by laying the special triangular-shaped tracking device (the Calibration Square) on the floor in the tracking area. 
 
-<img src="RecipeImages\OptitrackImages\EckDing.jpg" width="40%" alt="The Calibration Square">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/8abc64af-e63e-47a4-9908-4835c3e2e3bb" width="40%" alt="The Calibration Square">
 
-Place it where the global origin of the tracking area should be. Also, make sure that the rotatation of the triangle is so that the longer side of it is pointing in the direction of the positive Z axis and the shorter side is pointing in the direction of the positive X axis. In motive, the Y axis is the up axis as it uses the right-handed coordinate system. Make sure that the Calibration Square is the only trackable object in the tracking area. 
+Place it where the global origin of the tracking area should be. Also, make sure that the rotation of the triangle is so that the longer side of it is pointing in the direction of the positive Z axis and the shorter side is pointing in the direction of the positive X axis. In motive, the Y axis is the up axis as it uses the right-handed coordinate system. Make sure that the Calibration Square is the only trackable object in the tracking area. 
 Motives will automatically detect the Calibration Square and enable the "Set Ground Plane" Button. Press this button to set the ground plane.
 
-<img src="RecipeImages\OptitrackImages\SetGroundPlane.png" width="40%" alt="The Set Ground Plane Button Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/e1645adf-e509-492b-b5bd-af77bda993ff" width="40%" alt="The Set Ground Plane Button Motive">
 
 Now the Optitrack System is ready to be used.
 
@@ -302,14 +302,13 @@ There are two Mocap Suits available in the LRS Lab. Both of the suits are size m
 - Left Thumb Tracker
 - Right Thumb Tracker
 
-To get a skeleton in the Motive Scene, select all the dots from the Mocap Suite and open the "Builder" Panel. Select "Skeleton" and then press "Create". There are templates provided for the correct tracking marker positions. Usually the Mocap Suits are already equipped with the all necessary markers for the skeleton rig, so if everything is set up correctly, the markers should already be in the correct position. If that is not the case: The software will show where on the body markers are missing and which ones are not in the correct position. In case all markers are detected go into the T Pose to calibrate the skeleton. Then select all the marker dots in the 3D view and press the "Create" Button in the Builder Panel. Upon pressing the "Create" Button a 3D character should appear in the 3D viewport. Name this "Skeleton" or another name. This name will be used in Unity later on.
+To get a skeleton in the Motive Scene, select all the dots from the Mocap Suite and open the "Builder" Panel. Select "Skeleton" and then press "Create". There are templates provided for the correct tracking marker positions. Usually, the Mocap Suits are already equipped with the all necessary markers for the skeleton rig, so if everything is set up correctly, the markers should already be in the correct position. If that is not the case: The software will show where the body markers are missing and which ones are not in the correct position. In case all markers are detected go into the T Pose to calibrate the skeleton. Then select all the marker dots in the 3D view and press the "Create" Button in the Builder Panel. Upon pressing the "Create" Button a 3D character should appear in the 3D viewport. Name this "Skeleton" or another name. This name will be used in Unity later on.
 
-
-<img src="RecipeImages\OptitrackImages\BuildSkeleton.png" width="60%" alt="The Build Skeleton Button Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/d4487fb8-ce59-4a8d-b1f9-6a567bb2d0c7" width="60%" alt="The Build Skeleton Button Motive">
 
 ## Setting up Unity Project
-Make sure that the Unity version installed that supports the Optitrack Plugin: According to the [Optitrack Documentation](https://docs.optitrack.com/plugins/optitrack-unity-plugin) the plugin is supported in Unity Version: 2017.2 / 2017.1 or above, but 2020.3 or newer is recommended. In this Tutorial, 2022.3.15 is used..
-Unity can be downloaded from the [Unity Website](https://unity.com/). There the Unity Hub can be downloaded which is used to manage Unity Projects and Unity Versions. In the Unity Hub the Unity Version can be selected and installed.
+Make sure that the Unity version installed that supports the Optitrack Plugin: According to the [Optitrack Documentation](https://docs.optitrack.com/plugins/optitrack-unity-plugin) the plugin is supported in Unity Version: 2017.2 / 2017.1 or above, but 2020.3 or newer is recommended. In this Tutorial, 2022.3.15 is used.
+Unity can be downloaded from the [Unity Website](https://unity.com/). There the Unity Hub can be downloaded which is used to manage Unity Projects and Unity Versions. In the Unity Hub, the Unity Version can be selected and installed.
 
 ## Installing the Optitrack Plugin
 This step works both for new projects and existing ones:
@@ -317,7 +316,7 @@ The installation of the Optitrack Plugin is very straightforward. The Plugin can
 This will open the Unity Import Package Window. Make sure that all the files are selected and press the "Import" Button. This will then import the Optitrack Plugin into the Unity Project. After the import is finished, the Optitrack Plugin is ready to be used in the Unity Project.
 
 
-<img src="RecipeImages\OptitrackImages\ImportWindow.png" width="20%" alt="The Import Window Unity">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/b97decfd-8bbe-4cf4-8b80-c85b5a8c34fc" width="20%" alt="The Import Window Unity">
 
 
 ## Setting up the Optitrack Plugin
@@ -326,8 +325,7 @@ Thanks to the plugin, there is now a new folder in the Project Window called "Op
 The Optitrack client is the main component of the Optitrack Plugin. It is responsible for connecting to the Optitrack System and receiving the mocap data.
 To configure the Optitrack plugin click the "Client-OptiTrack" in the Project Hierarchy. This should open the Optitrack Client in the Inspector Window. There is a script called "Optitrack Streaming Client" that offers several settings.
 
-<img src="RecipeImages\OptitrackImages\OptitrackSettingsWithIP.png" width="90%" alt="The Optitrack Settings with IP">
-
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/eb40e24d-a32e-4770-96d3-d42c14b17c38" width="60%" alt="The Optitrack Settings with IP">
 
 - **Server Address**: The IP address of the Optitrack Server is typically the IP address of the computer running the Motive Software. For instance, in the Lab, it is "10.21.3.161". To find the IP of the Optitrack Server, enter the Motive Software and click on the "Streaming" Tab, where the IP Address is displayed under "Local Interface".
 
@@ -347,8 +345,7 @@ Some checkboxes can be set:
 Now that the Optitrack Plugin is set up, the skeleton can be added to the scene to check if everything is working correctly. The Optitrack provides a Prefab for a 3D Character that can be found in `Optitrack/Prefabs/Retargeted Skeleton - OptiTrack`. Drag this prefab into the scene. This will add the 3D Character to the scene. Now put a plane into the scene and move it a bit up so that the 3D Character is standing on the plane. 
 Then click on the "Retargeted Skeleton - OptiTrack" in the Project Hierarchy. This should open the Inspector Window where the settings for the Skeleton can be found.
 
-
-<img src="RecipeImages\OptitrackImages\SkeletonSettings.png" width="40%" alt="The Skeleton Settings">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/15a22b66-9189-4921-9ac3-8dc6da3668f8" width="40%" alt="The Skeleton Settings">
 
 There is also a script on the character called "Optitrack Skeleton Animator". Here the Streaming Client is selected. This Streaming Client is the Optitrack Client that was added to the scene earlier. Also, enter the name of the Skeleton from the Optitrack Scene at "Skeleton Asset Name". This is the name of the Skeleton created earlier in the Motive Software. In this case, it is "Skeleton".
 Now press the play button in the Unity Editor. The 3D Character should now be moving according to the mocap data if the IPs are set correctly and the Optitrack System is running. 
@@ -364,13 +361,14 @@ When connecting Unity and the Optitrack system, it can lead to certain connectio
 
 3. **Firewall Considerations**: A frequent problem in connecting to Motive is the firewall settings on the Unity computer. The [official Optitrack documentation](https://docs.optitrack.com/general-troubleshooting/firewall-settings) suggests disabling the firewall for public networks to get a connection. However, disabling the firewall, although effective, can expose the system to security risks. It is highly recommended to re-enable the firewall instantly after motion capture sessions to maintain security integrity.
 
-Another Problem that was encountered, was that the **Draw Markers** Checkbox caused both Unity and Motive to simultaniously to crash simultaneously: So if that happens, make sure to disable **Draw Markers** as it is enabled per default.
+Another Problem that was encountered was that the **Draw Markers** Checkbox caused both Unity and Motive to simultaniously crash simultaneously: So if that happens, make sure to disable **Draw Markers** as it is enabled per default.
 
 
-If the character's color is pink, that means that the character's material is not compatible with URP. To fix this, just create a new material and drag it onto the character. The character should now be colored correctly, or convert the material to URP by going to 
+If the character's color is pink, that means that the character's material is not compatible with URP. To fix this, just create a new material and drag it onto the character. The character should now be colored correctly. Another solution is to convert the material to URP by going to 
 `Window > Rendering > Render Pipeline Converter` and then selecting "Render Settings", "Material Upgrade" and "Readonly Material Converter". Then press "Initialize And Convert". Now the character should be colored correctly.
 
-<img src="RecipeImages\OptitrackImages\MaterialConvert.png" width="60%" alt="The Material Converter Window">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/7a8818fd-f700-4a10-b55a-653f1484dcbf" width="60%" alt="The Material Converter Window">
+
 
 
 ## Mirroring the Skeleton's Movement to Certain Limbs
@@ -392,7 +390,8 @@ The required bones are:
 - **EthanRightFoot**
 - **EthanLeftFoot**
 
-<img src="RecipeImages\OptitrackImages\EthanBones.png" width="70%" alt="The Ethan Bones">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/e81caa6b-2b3e-4829-9035-229874730280" width="60%" alt="The Ethan Bones">
+
 
 To see the effect of each bone's rotation the Key E can be pressed to rotate the bone. Every rotation can be undone by "Ctrl + Z" as changing the rotation of the T Pose can lead to problems later on.
 
@@ -400,7 +399,7 @@ The same whimsical creature from the webcam version will be used. The difference
 
 
 
-Many of the scripts and functions are also the same as in the Webcam Version: but the movent scripts: So **MainBodyMovement.cs** and **MapJointAngleMotor.cs** are different: They still share some of the same logic, as the movement works in a similar way as in the Webcam Version, but the way to get the movement data is different.
+Many of the scripts and functions are also the same as in the Webcam Version: but the movement scripts: So **MainBodyMovement.cs** and **MapJointAngleMotor.cs** are different: They still share some of the same logic, as the movement works similarly as in the Webcam Version, but the way to get the movement data is different.
 In the **MainBodyMovement** Script, the movement of the body is handled. The script is attached to the main body of the creature. 
 
 The important snippet which is different from the Webcam Version is this one:
@@ -419,9 +418,11 @@ torsoUpDir.z = 0;
 torsoUpDir.Normalize();
 
 ```
-<img src="RecipeImages\OptitrackImages\MainBodyMovement.png" width="40%" alt="The Main Body Movement Script">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/bea5eae2-5b81-4e9d-9765-94a07b9be3bd" width="40%" alt="The Main Body Movement Script">
 
-In order for the script to work correctly the **EthanRightShoulder**, **EthanLeftShoulder**, **EthanRightUpleg**, and **EthanLeftUpleg** are dragged into the corresponding fields in the Inspector Window for the MainBodyMovement Script. These particular skeleton bones are used to serve as reference points within the script to calculate how the creature's torso moves and tilts. By using the positions and orientations of these bones, the script determines the directional alignment and the degree of tilt of the torso, which is fundamental for moving in the desired direction with the creature.
+
+
+For the script to work correctly the **EthanRightShoulder**, **EthanLeftShoulder**, **EthanRightUpleg**, and **EthanLeftUpleg** are dragged into the corresponding fields in the Inspector Window for the MainBodyMovement Script. These particular skeleton bones are used to serve as reference points within the script to calculate how the creature's torso moves and tilts. By using the positions and orientations of these bones, the script determines the directional alignment and the degree of tilt of the torso, which is fundamental for moving in the desired direction with the creature.
 
 The second script that is different from the Webcam Version is the **MapJointAngleMotor.cs** Script. 
 This script is attached to every single limb of the creature: So it should be used exactly 8 times: 
@@ -468,7 +469,8 @@ void Update()
 ```
 The MapJointAngleMotor.cs script is designed to control the individual limbs of a creature in Unity. For it to function properly, the script must be attached to each limb of the creature. Next assign the relevant Transform objects to the left, center, and right fields in the script, as depicted in the screenshot and the table provided below. It is crucial to note that the Right Ethan Limbs should be placed in the Left Limbs fields, and vice versa, to ensure that the limbs mirror the player's movements.
 
-<img src="RecipeImages\OptitrackImages\LeftForearm.png" width="90%" alt="The Left Forearm">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/be7590cf-8abc-4d95-92be-e4516dfbc990" width="60%" alt="The Left Forearm">
+
 
 #### Left Limbs
 |        | Left Arm | Left Forearm | Left Upleg | Left Leg |
@@ -489,10 +491,10 @@ These Transforms represent key points in the limb, such as joints, and are essen
 
 To test if everything is set up correctly, press the play button in the Unity Editor. If all steps were followed accurately, the creature should now be moving in sync with the Optitrack mocap data.
 
-<img src="RecipeImages\OptitrackImages\Gameplayetin.png" width="60%" alt="The Gameplay">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/13f2311a-05dc-4ab6-98c0-0d3c65e489e3" width="60%" alt="A player playing with the game">
 
 ### Getting Character Movement without Optitrack
-In case there is no access to an Optitrack System all the time, the character movement can still test and debugged, to make sure the limbs are returning the correct movement data. For this, a Debug script can be created. It first searches for the "Retargeted Skeleton - OptiTrack" GameObject and then searches for specific bones in the skeleton. Those bones can then be moved by pressing the arrow keys. This will then rotate the bones in the scene, and if the mirroring of the limbs is set up correctly, the limbs of the creature should also move.
+In case there is no access to an Optitrack System all the time, the character movement can still be tested and debugged, to make sure the limbs are returning the correct movement data. For this, a Debug script can be created. It first searches for the "Retargeted Skeleton - OptiTrack" GameObject and then searches for specific bones in the skeleton. Those bones can then be moved by pressing the arrow keys. This will then rotate the bones in the scene, and if the mirroring of the limbs is set up correctly, the limbs of the creature should also move.
 This script looks like this:
 
 ```csharp
