@@ -157,7 +157,7 @@ void Start()
 ```
 
 
-![Movement](https://cdn.discordapp.com/attachments/690681975765336072/1200509005634736148/Movement.gif)
+![Movement](https://github.com/Digital-Media/sco_2023/assets/64471043/a365a808-976f-4a31-8d4a-d2098cf442cc)
 
 
 The leg movement is amplified by a factor of 3. Maybe a bit too much.
@@ -186,7 +186,8 @@ A torque is also applied that always slightly pushes the character towards uprig
 
 
 
-![Gameplay](RecipeImages\MediaPipeImages\goal.gif)
+![Gameplay](https://github.com/Digital-Media/sco_2023/assets/64471043/f5f25006-ac53-4015-9d24-e865b367936d)
+
 
 ## Shipping
 
@@ -250,27 +251,28 @@ Before starting the calibration process, make sure that there are no objects in 
 - The wand
 - The calibration square
 
-<img src="RecipeImages\OptitrackImages\MainScreen.png" width="60%" alt="The viewport of Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/74389995-700e-460e-bca9-71812e0a29f8" width="60%" alt="The viewport of Motive">
 
 After clearing the tracking area, go to the Motive Software on the Computer and press the "New Calibration" Button.
 This will then open a window with all the camera Previews. If there are white dots on the preview, they could either be trackable Objects that are in the tracking area, or they are reflections of the tracking cameras itself or other unknown sources.
 
-<img src="RecipeImages\OptitrackImages\Mask.png" width="60%" alt="The Mask View Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/2237af91-1253-4b03-b201-43ca3404426a">
 
-To handle those reflections, double check again that there are no objects in the tracking area that could reflect the IR light. If there are none: for this case the Motive Software has a "Mask" button. This button will instantly try to mask out all the remaining reflections from the preview.
+To handle those reflections, double-check again that there are no objects in the tracking area that could reflect the IR light. If there are none: for this case the Motive Software has a "Mask" button. This button will instantly try to mask out all the remaining reflections from the preview.
 
 ### Calibrating the Optitrack system
 #### Wanding
 If there are no more white dots in the preview, the tracking area is ready to be calibrated.
 To start the calibration press the "Start Wanding" button in the Motive Software.
-<img src="RecipeImages\OptitrackImages\Wand.png" width="40%" alt="The Wand View Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/683fd0b3-cb23-4c86-b9bc-af5f8abe04bd" width="40%" alt="The Wand View Motive">
+
 
 Now grab the "wand" that was delivered with the Optitrack System and start walking around in the trackable area while waving it around. The system will automatically detect the wand and will use it to calibrate the system. The camera preview will show the path of the wand. Make sure to cover as much area as possible. 
 
 The Motive Software and the LED Rings around the cameras will show the calibration level for each camera. The circle works like a progress bar. The more LEDs are lit, the better the calibration level is. If all LEDs are lit, the calibration is good enough. If only a portion of the LED circle is lit, the calibration is not good enough. If the camera detects the wand also blue LEDs will light up as an indicator that the wand is in the current camera's coverage area.
 
-<img src="RecipeImages\OptitrackImages\camera.png" width="40%" alt="The Camera View Motive">
-<img src="RecipeImages\OptitrackImages\StartCalculatingSmall.png" width="40%" alt="The Start Calculating Button Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/618cc8b8-6f90-4642-a7cf-ce47b1d63567" width="40%" alt="The Camera View Motive">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/8685560a-9de8-4b1a-839e-3c79e20a50b1" width="40%" alt="The Start Calculating Button Motive">
 
 After every camera has reached a calibration level of 100%, go back to the Motive Software and press on the "Start Calculating" Button on the calibration page. This will start the calculation of the calibration data. This process can take a while.
 The Software will then show how good the current calibration currently is for each camera and also the overall score. 
