@@ -9,7 +9,8 @@ We have developed a simple game where the player controls a whimsical creature w
 The full game with the webcam input can be downloaded [here](https://hagenberg-gamejam.at/2023/turbo-waddle.html)
 <!-- https://hagenberg-gamejam.at/2023/turbo-waddle.html -->
 
-![Game Level Layout](RecipeImages\MediaPipeImages\level.png)
+![Game Level Layout](https://github.com/Digital-Media/sco_2023/assets/64471043/68ed0f71-4bed-42c6-a5de-b5145e82680f)
+
 
 
 # Recipe: Single view pose estimation input in unity
