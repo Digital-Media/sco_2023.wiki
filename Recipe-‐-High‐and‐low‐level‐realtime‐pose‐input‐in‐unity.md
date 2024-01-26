@@ -34,9 +34,7 @@ You just need a computer, webcam and enough space. However for the tracking to w
 
 Note that depending on your camera you might have to stand back quite a bit for your entire body to fit the frame. This can especially be inconvenient for the fixed webcams in laptops.
 
-<img src="[RecipeImages\MediaPipeImages\LaptopSetup.jpeg](https://github.com/Digital-Media/sco_2023/assets/64471043/9fee0d9e-c3be-4316-9ce4-1d9e76b6f2f7)" width="30%" alt="Webcam Setup with a Laptop">
-
-
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/9fee0d9e-c3be-4316-9ce4-1d9e76b6f2f7" width="30%" alt="Webcam Setup with a Laptop">
 
 ## Software Setup
 Most of the core functionality is already provided by the repository.
@@ -52,7 +50,8 @@ If no camera feed opens, the project will not work. This can happen if no webcam
 
 If the camera feed is visible, the data stream should already be accessible to the Unity project.
 
-![Pose estimation capture](RecipeImages\MediaPipeImages\PoseEstimation.gif)
+![Pose estimation capture](https://github.com/Digital-Media/sco_2023/assets/64471043/466ed9b9-9dca-45ef-852e-8475378d227e)
+
 
 We want our character to mirror our movement. The simplest way to do this is to flip the image before the pose estimation.
 This is done by uncommenting line 105 in body.py.
@@ -76,7 +75,7 @@ The change can be made in global_vars.py.
 MediaPipe Pose outputs 33 landmark positions in 3D space.
 The project already provides with a dummy skeleton made out of spheres at the landmark positions, connected by lines.
 
-<img src="RecipeImages\MediaPipeImages\MediapipeLandmarks.png" width="50%" alt="MediaPipe Pose Landmarks">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/b16a6de6-e0d3-424d-abf9-c664ea239586" width="50%" alt="MediaPipe Pose Landmarks">
 
 The provided PipeServer Script reads from the data pipe and makes the landmark positions available in the Unity project.
 
@@ -88,7 +87,8 @@ Landmark is a provided Enum that contains the indices and names of all 32 landma
 For our game, we are really only interested in shoulder, elbow, leg and knee angles to control our character.
 This is done by taking 3 landmark positions and calculating the angle at the center landmark. Alternatively, the world angle for a limb could just be calculated using two landmark positions. This would have been mostly sufficient for our game, however using 3 Landmarks compensates for body tilt.
 
-<img src="RecipeImages\MediaPipeImages\SampledLandmarks.png" width="50%" alt="Sampled Landmarks">
+<img src="https://github.com/Digital-Media/sco_2023/assets/64471043/aff25e02-ef28-4749-9f95-1c5cffd0dd9c" width="50%" alt="Sampled Landmarks">
+
 
 The landmark positions are solved in 3D space, however for our game, we only need the angle in the XZ plane.
 Debug lines help a lot with spotting mistakes early on.
@@ -134,7 +134,8 @@ The calculated joint rotation can be multiplied to exaggerate the movement of th
 
 The settings for the right forearm object:
 
-![Script as seen from the inspector](RecipeImages\MediaPipeImages\Inspector.png)
+![Script as seen from the inspector](https://github.com/Digital-Media/sco_2023/assets/64471043/d34abf32-6bf5-43de-96fd-67ff6fe17a7e)
+
 
 Inactive Rest Angle is the angle that is the position that will be assumed when the limb is deactivated.
 
@@ -142,7 +143,8 @@ Further tuning is done using the spring joint settings using spring force and da
 
 
 
-![Spring Joint Settings](RecipeImages\MediaPipeImages\Spring.png)
+![Spring Joint Settings](https://github.com/Digital-Media/sco_2023/assets/64471043/02ef3468-5d10-4df8-ba02-b136e698c980)
+
 
 
 The rotational Velocity of a RigidBody in Unity is heavily capped by default. This cannot be changed in the inspector, but has to be done in code. This value is the maximum rotation in radians/second. The default value is 7.
@@ -155,7 +157,8 @@ void Start()
 ```
 
 
-![Movement](RecipeImages\MediaPipeImages\Movement.gif)
+![Movement](https://cdn.discordapp.com/attachments/690681975765336072/1200509005634736148/Movement.gif)
+
 
 The leg movement is amplified by a factor of 3. Maybe a bit too much.
 
