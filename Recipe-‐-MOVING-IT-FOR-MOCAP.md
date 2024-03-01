@@ -1,3 +1,0 @@
-EXTERNAL OPTICAL TRACKING WITH OPTITRACK
-
-Coaches: David Schedl & Samuel Zühlke
