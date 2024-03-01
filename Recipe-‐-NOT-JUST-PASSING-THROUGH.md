@@ -1,3 +1,0 @@
-MIXED REALITY WITH THE META QUEST
-
-Coach: Dominik Hackl
